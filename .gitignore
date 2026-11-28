@@ -10,3 +10,8 @@ coverage/
 .env*
 !.env.example
 *.tsbuildinfo
+
+# The original app's marketing images: reference only, never committed or shipped
+replica/screens/*.png
+replica/diffs/ref-*.png
+replica/diffs/S0*.png
