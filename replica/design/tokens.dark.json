@@ -1,0 +1,143 @@
+{
+  "_about": "Dark theme tokens, same roles as tokens.json.",
+  "color": {
+    "bg": "#111413",
+    "surface": "#191d1b",
+    "surface-2": "#212624",
+    "border": "#2d3330",
+    "border-input": "#737b76",
+    "text": "#eceeec",
+    "text-muted": "#a4aba6",
+    "primary": "#dcefe9",
+    "on-primary": "#0f2522",
+    "accent": "#3fbfa6",
+    "on-accent": "#08201b",
+    "accent-soft": "#173a33",
+    "danger": "#f28b82",
+    "on-danger": "#2b0b08",
+    "danger-soft": "#3a1d1a",
+    "success": "#6fcf97",
+    "success-soft": "#16301f",
+    "warning": "#f0b65a",
+    "warning-soft": "#33260f",
+    "series-1": "#1fae93",
+    "series-2": "#e07a2a",
+    "series-3": "#338ced",
+    "series-4": "#e2559a",
+    "series-5": "#9887ef"
+  },
+  "pairs": [
+    [
+      "text",
+      "bg"
+    ],
+    [
+      "text",
+      "surface"
+    ],
+    [
+      "text",
+      "surface-2"
+    ],
+    [
+      "text-muted",
+      "bg"
+    ],
+    [
+      "text-muted",
+      "surface"
+    ],
+    [
+      "text-muted",
+      "surface-2"
+    ],
+    [
+      "on-primary",
+      "primary"
+    ],
+    [
+      "on-accent",
+      "accent"
+    ],
+    [
+      "on-danger",
+      "danger"
+    ],
+    [
+      "accent",
+      "surface"
+    ],
+    [
+      "accent",
+      "bg"
+    ],
+    [
+      "accent",
+      "accent-soft"
+    ],
+    [
+      "danger",
+      "surface"
+    ],
+    [
+      "danger",
+      "danger-soft"
+    ],
+    [
+      "success",
+      "surface"
+    ],
+    [
+      "success",
+      "success-soft"
+    ],
+    [
+      "warning",
+      "surface"
+    ],
+    [
+      "warning",
+      "warning-soft"
+    ],
+    [
+      "border-input",
+      "surface",
+      "ui"
+    ],
+    [
+      "border-input",
+      "bg",
+      "ui"
+    ],
+    [
+      "accent",
+      "surface",
+      "ui"
+    ],
+    [
+      "series-1",
+      "surface",
+      "ui"
+    ],
+    [
+      "series-2",
+      "surface",
+      "ui"
+    ],
+    [
+      "series-3",
+      "surface",
+      "ui"
+    ],
+    [
+      "series-4",
+      "surface",
+      "ui"
+    ],
+    [
+      "series-5",
+      "surface",
+      "ui"
+    ]
+  ]
+}
