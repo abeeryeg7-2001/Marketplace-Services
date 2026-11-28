@@ -2,7 +2,8 @@ import { test, expect, setup, go, a11y } from './fixtures'
 import type { Page } from '@playwright/test'
 
 async function addWatch(page: Page, url: string, label = '') {
-  await page.getByRole('button', { name: 'Watch a page' }).click()
+  // the header button (an empty list shows a second one while it reloads)
+  await page.getByRole('button', { name: 'Watch a page' }).first().click()
   const d = page.getByRole('dialog')
   await d.getByLabel('Product').selectOption({ label: 'Wireless earbuds with charging case · DEMO-001' })
   await d.getByLabel('Page link').fill(url)

@@ -87,5 +87,7 @@ for SKU / ASIN, `overflow-y-hidden` on the tab bar, and `:read-only` matching `<
   path are unit-tested against a fake client; no live call was made.
 - **Windows specifics.** Keychain (DPAPI) for the API key, desktop notifications, and the installer itself, on a real
   Windows machine.
-- **Flaky test F07-N1.** Failed once in five full-suite runs (24 tests, 2 workers) and passed 8 of 8 when repeated
-  alone; not reproduced since. Watch it in CI before trusting a red result from it.
+- **Flaky price tests (F07-N1, F07-E1): cause found and fixed.** While the price list was still empty and reloading,
+  there were two "Watch a page" buttons and the test's selector matched both; one test also relied on the order of
+  two never-checked pages, which was not fixed. The test now targets the header button and the app checks pages
+  oldest first (stable order). Since then: 3 full runs of 24 / 24 and the price specs 18 / 18 repeated.

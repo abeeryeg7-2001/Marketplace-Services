@@ -108,5 +108,5 @@ export function priceHistory(db: Db, watchId: string, days: number): PricePoint[
 }
 
 export function enabledWatches(db: Db): Watch[] {
-  return all<WatchDbRow>(db, 'select w.* from watches w join stores s on s.id = w.store_id where w.enabled = 1 and s.enabled = 1 order by w.last_checked_at is not null, w.last_checked_at').map(toWatch)
+  return all<WatchDbRow>(db, 'select w.* from watches w join stores s on s.id = w.store_id where w.enabled = 1 and s.enabled = 1 order by w.last_checked_at is not null, w.last_checked_at, w.created_at, w.rowid').map(toWatch)
 }
