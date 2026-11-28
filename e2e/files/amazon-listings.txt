@@ -1,0 +1,3 @@
+item-name	seller-sku	price	quantity	asin1	fulfillment-channel	status
+E2E Bottle	E2E-001	449.00	12	B0E2E00001	DEFAULT	Active
+E2E New Lamp	E2E-777	99.5	3	B0E2E00777	AMAZON_EU	Active

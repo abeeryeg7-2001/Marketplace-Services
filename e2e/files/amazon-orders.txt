@@ -1,0 +1,6 @@
+amazon-order-id	purchase-date	order-status	fulfillment-channel	product-name	sku	asin	quantity	currency	item-price
+E2E-0000001-0000001	2026-11-20T10:15:00+00:00	Shipped	Amazon	E2E Bottle	E2E-001	B0E2E00001	2	EGP	898.00
+E2E-0000001-0000001	2026-11-20T10:15:00+00:00	Shipped	Amazon	E2E Cable	E2E-002	B0E2E00002	1	EGP	129.00
+E2E-0000002-0000002	2026-11-21T08:00:00+00:00	Pending	Merchant	E2E Bottle	E2E-001	B0E2E00001	1	EGP	449.00
+E2E-0000003-0000003	2026-11-22T08:00:00+00:00	Cancelled	Merchant	E2E Bottle	E2E-001	B0E2E00001	1	EGP	0.00
+	2026-11-22	Shipped	Amazon	No id	X	Y	1	EGP	1

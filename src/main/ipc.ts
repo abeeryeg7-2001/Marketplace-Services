@@ -1,6 +1,7 @@
 import { BrowserWindow, Notification, app, dialog, ipcMain, shell } from 'electron'
 import { readFile, stat } from 'node:fs/promises'
-import { basename, extname } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, extname, join } from 'node:path'
 import { readSheet } from 'read-excel-file/node'
 import type { Alert, Country, ImportKind, ImportPreview, Lang, ListingDraft, ListingFacts, Marketplace, PriceProgress, ProductInput, Result, SetupInput } from '@shared/types'
 import { formatMoney } from '@shared/money'
@@ -18,7 +19,7 @@ import { ValidationError, UserError } from './repo/errors'
 import { loadDemoData, resetData } from './seed'
 import { FIELDS, autoMap, decodeText, detectReport, parseDelimited, tableFromSheet, cellText, type Table } from './imports/parse'
 import { applyImport, missingRequired, recentImports } from './imports/apply'
-import { PriceQueue } from './prices/queue'
+import { PriceQueue, type FetchPage } from './prices/queue'
 import { fetchPage } from './prices/net'
 import { AI_MODELS, AiError, testKey, translateListing, writeListing } from './ai/writer'
 import { clearApiKey, encryptionAvailable, hasApiKey, readApiKey, saveApiKey } from './secrets'
@@ -87,14 +88,26 @@ export function registerIpc(ctx: AppContext, getWindow: () => BrowserWindow | nu
     send('data:changed', null)
   }
 
-  const queue = new PriceQueue(ctx.db, fetchPage, {
+  // End-to-end tests only: serve product pages from fixture files and skip the polite delay.
+  const fixtureDir = process.env.SELLER_DESK_E2E_FETCH_DIR
+  const fetcher: FetchPage = fixtureDir
+    ? async (url) => {
+        const id = url.split('/').filter(Boolean).pop()!.replace(/[^\w-]/g, '')
+        const file = join(fixtureDir, `${id}.html`)
+        const statusFile = join(fixtureDir, `${id}.status`)
+        const status = existsSync(statusFile) ? Number(readFileSync(statusFile, 'utf8').trim()) : existsSync(file) ? 200 : 404
+        return { status, finalUrl: url, body: existsSync(file) ? readFileSync(file, 'utf8') : '' }
+      }
+    : fetchPage
+  const queueOpts = process.env.SELLER_DESK_E2E_FAST ? { minGapMs: 0, jitterMs: 0 } : {}
+  const queue = new PriceQueue(ctx.db, fetcher, {
     progress: (p: PriceProgress) => send('prices:progress', p),
     done: (alerts) => {
       notify(alerts)
       send('prices:done', null)
       send('data:changed', null)
     }
-  })
+  }, queueOpts)
   const timer = setInterval(() => queue.tick(), 5 * 60 * 1000)
   app.on('before-quit', () => clearInterval(timer))
   setTimeout(() => queue.tick(), 30 * 1000)
