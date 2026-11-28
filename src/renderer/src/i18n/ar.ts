@@ -2,7 +2,7 @@ import type { Dict } from './en'
 
 // Arabic strings. Same keys as en.ts (the type enforces it).
 export const ar: Dict = {
-  app: { name: 'مرصد', tagline: 'متاجرك على أمازون ونون تحت عينك من مكان واحد' },
+  app: { name: 'مرصد', short: 'أمازون · نون', tagline: 'متاجرك على أمازون ونون تحت عينك من مكان واحد' },
   common: {
     save: 'حفظ', saving: 'جارٍ الحفظ…', cancel: 'إلغاء', delete: 'حذف', edit: 'تعديل', add: 'إضافة', close: 'إغلاق',
     search: 'بحث', clear: 'مسح', refresh: 'تحديث', loading: 'جارٍ التحميل…', retry: 'حاول مرة أخرى', back: 'رجوع',
@@ -32,7 +32,7 @@ export const ar: Dict = {
   dashboard: {
     title: 'لوحة المتابعة', subtitle: 'أداء كل متاجرك جنبًا إلى جنب',
     sales: 'المبيعات', orders: 'الطلبات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', units: 'الوحدات المباعة',
-    vsPrevious: '{change} مقارنة بالفترة السابقة', noPrevious: 'لا توجد بيانات سابقة للمقارنة',
+    vsPrevious: '{change} مقارنة بالفترة السابقة', noPrevious: 'لا توجد بيانات سابقة للمقارنة', vsPreviousShort: 'مقارنة بالفترة السابقة',
     mixedCurrency: 'الإجماليات تجمع أكثر من عملة، لذلك تظهر المبيعات لكل متجر على حدة.',
     storeFilter: 'المتاجر', allStores: 'كل المتاجر', totals: 'الإجماليات',
     storeCard: { orders: 'الطلبات', sales: 'المبيعات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', statuses: 'الطلبات حسب الحالة', off: 'هذا المتجر متوقف من الإعدادات.' },

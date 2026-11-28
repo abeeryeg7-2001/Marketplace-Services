@@ -34,40 +34,41 @@ Screening only, not legal clearance. Only needed if the app is ever sold or publ
 | App Store and Play | to run | to run | to run | to run |
 | handles | to run | to run | to run | to run |
 
-## Palette: Zellige
+## Palette: Thuraya
 
-Chosen 2026-11-28 from four directions (Daftar, Qubba, Zellige, Tab'a) shown side by side on the real dashboard.
-Glazed tile colours on an unglazed clay ground; nothing like the original's icy blue, navy and purple.
+Chosen 2026-11-28 after Zellige, when the brief became "modern, luxurious, futuristic, eye-catching": an observatory at
+night. Built with 21st.dev: the THURAY Gold Void theme (void + luxury gold, by suliin) is the starting palette, and the
+Constellation Field component (mengto) gave the pale gold and ice blue. Still nothing like the original's icy blue,
+navy and purple: the dark is near-black, the voltage colour is gold, and there is no purple anywhere.
 
-| role | original (measured) | Marsad light | Marsad dark |
+| role | original (measured) | Marsad light (ivory) | Marsad dark (night, the signature) |
 | --- | --- | --- | --- |
-| page background | icy blue `#edf2fe` | unglazed sand `#f6f1e4` | night clay `#131813` |
-| edges and text (ink) | — | `#1a1714` | `#d9cfb6` edges, `#f3ecdc` text |
-| primary (selected chip, main button) | navy `#001866` | ink `#1a1714` | cream `#f3ecdc` |
-| sidebar slab | white | deep green `#1d563b` | `#0f2a1d` |
-| highlight (active nav, current step, low stock) | — | saffron `#e0a12a` | `#e8b04a` |
-| clay (orders tile, out of stock, danger) | red | terracotta `#a8401f` | `#f08a6b` |
-| accent (focus, links, on-state) | bright blue `#2563eb` / `#0141ff` | green `#1d563b` | mint `#6cc79a` |
+| page background | icy blue `#edf2fe` | ivory `#f5f3ec` | void `#05060b` |
+| panels | white | white glass | `#0c0f1a` glass |
+| text | — | ink `#0e1222` | star-white `#f2f4fb` |
+| primary (main button, selected tab) | navy `#001866` | ink with gold text `#f0d48a` | pale gold `#e6c879`, ink text |
+| sidebar | white | ink `#0e1222` | `#0a0d17` |
+| gold (rims, glows, focus, gold text) | — | `#7d5b0c` text / `#f0d48a` light | `#e6c879` |
+| accent (links, info) | bright blue `#2563eb` / `#0141ff` | sapphire `#1d5fd6` | ice `#7fc4ff` |
 | AI actions | purple | no separate AI colour | |
 
-Type: Kufam (headings, 800) and Alexandria (text, 400 to 800), both OFL, bundled with the app (no web fonts at run time).
+Type: Readex Pro for the interface (Arabic + Latin), Instrument Serif and Amiri for page titles. All OFL and bundled.
 
-Contrast: `contrast.py` 29 pairs per theme, 0 AA failures. Ink text on saffron is the one pairing not allowed in dark
-mode, so saffron always carries `on-highlight`. Chart series are checked with the dataviz validator in both themes.
-The original's colours are in `brand.json`; the sweep is clean.
+Contrast: `contrast.py` 32 pairs per theme, 0 AA failures (gold text uses the darker `gold` token on ivory). Chart
+series pass the dataviz validator in both themes. The sweep is clean.
 
 ## Logo brief
 
-- Idea: the khatam, Zellige's eight-point star (two squares, one turned 45 degrees), with a round opening at its
-  centre: the aperture of an observatory dome. Ornament and meaning in one shape.
-- Mark type: symbol plus wordmark ("Marsad" / "مرصد" set in Kufam ExtraBold).
-- In the app: saffron star, opening in the sidebar's green (`src/renderer/src/shell/Mark.tsx`). App icon: the same star
-  with a 2px ink edge on a green tile framed by a thin saffron line (`build/icon.png`, 1024 px, no transparency).
-- Must read at 16 px (favicon, taskbar): the star's eight points and the opening survive at that size; the frame may drop.
+- Idea: an observatory aperture (an open gold ring, like a dome's shutter) holding the one bright star it is pointed at,
+  with a small companion star in the opening: Marsad (observatory) watching Thuraya (the Pleiades).
+- Mark type: symbol plus wordmark ("Marsad" in Instrument Serif / "مرصد" in Amiri).
+- In the app: gold mark with a soft bloom (`src/renderer/src/shell/Mark.tsx`). App icon: the mark on a night tile with a
+  gold bloom and a few faint stars (`build/icon.png`, 1024 px, no transparency).
+- Must read at 16 px: the ring and the four-point star survive; the companion star and the background stars may drop.
 - Deliverables still to make: Windows `.ico` sizes 16-256, macOS `.icns`, social 1200x630 (electron-builder derives the
   first two from `build/icon.png`).
-- Must not resemble the original's mark: theirs is a navy geometric knot; Marsad uses no knot or interlocking line work,
-  no navy, no blue, no purple.
+- Must not resemble the original's mark: theirs is a navy geometric knot; Marsad uses no knot or interlocking forms,
+  no navy, no blue, no purple in the mark.
 
 ## Voice
 

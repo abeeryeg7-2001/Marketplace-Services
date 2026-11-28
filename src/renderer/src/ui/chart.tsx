@@ -61,17 +61,17 @@ function ChartFrame({ title, subtitle, action, series, colors, view, setView, la
   children: ReactNode
 }) {
   return (
-    <Card>
-      <div className="-mx-5 -mt-5 mb-4 flex min-h-[52px] flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-5 py-2">
+    <Card glow>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg">{title}</h2>
+          <h2 className="text-md font-semibold">{title}</h2>
           {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
           {action}
-          <div className="inline-flex border border-border" role="group" aria-label={`${labels.chart} / ${labels.table}`}>
+          <div className="inline-flex gap-1 rounded-full border border-border bg-surface/60 p-1" role="group" aria-label={`${labels.chart} / ${labels.table}`}>
             {(['chart', 'table'] as const).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn('inline-flex h-9 items-center gap-1.5 px-3 text-sm font-semibold', focusRing, view === v ? 'bg-primary text-on-primary' : 'bg-surface text-text hover:bg-bg')}>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors', focusRing, view === v ? 'bg-primary text-on-primary shadow-glow' : 'text-muted hover:text-text')}>
                 {v === 'chart' ? <BarChart3 className="h-4 w-4" aria-hidden /> : <Table2 className="h-4 w-4" aria-hidden />}
                 {labels[v]}
               </button>
@@ -84,7 +84,7 @@ function ChartFrame({ title, subtitle, action, series, colors, view, setView, la
           {series.map((s) => (
             <li key={s.key} className="flex items-center gap-2 text-sm font-semibold text-text">
               {mark === 'rect' ? (
-                <span className="inline-block h-3 w-3 border-[1.5px] border-border" style={{ background: colors[`series-${s.slot}`] }} aria-hidden />
+                <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: colors[`series-${s.slot}`], boxShadow: `0 0 10px ${colors[`series-${s.slot}`]}` }} aria-hidden />
               ) : (
                 <span className="inline-block h-[3px] w-4" style={{ background: colors[`series-${s.slot}`] }} aria-hidden />
               )}
@@ -101,7 +101,7 @@ function ChartFrame({ title, subtitle, action, series, colors, view, setView, la
 /** One readout per x position, every series in it. Values lead, names follow, keyed by a short stroke. */
 function Readout({ heading, series, colors, payload, formatValue }: { heading: string; series: Series[]; colors: Record<string, string>; payload: ReadonlyArray<{ dataKey?: unknown; value?: unknown }>; formatValue: (v: number) => string }) {
   return (
-    <div dir={isRtl() ? 'rtl' : 'ltr'} className="border border-border bg-surface px-3 py-2 text-sm shadow-pop">
+    <div dir={isRtl() ? 'rtl' : 'ltr'} className="rounded-md border border-border bg-surface/95 px-3 py-2 text-sm shadow-pop backdrop-blur-xl">
       <p className="mb-1 text-xs font-semibold text-muted">{heading}</p>
       {series.map((s) => {
         const v = payload.find((x) => x.dataKey === s.key)?.value
@@ -119,20 +119,20 @@ function Readout({ heading, series, colors, payload, formatValue }: { heading: s
 
 function DataTableView({ caption, head, rows, series, formatValue }: { caption: string; head: string; rows: Array<{ key: string; label: string; values: Row }>; series: Series[]; formatValue: (v: number) => string }) {
   return (
-    <div className="max-h-[320px] overflow-auto border border-border">
+    <div className="max-h-[320px] overflow-auto rounded-md border border-border">
       <table className="w-full text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 border-b border-border bg-surface-2">
           <tr>
-            <th scope="col" className="px-3 py-2 text-start text-xs font-bold text-text">{head}</th>
+            <th scope="col" className="px-3 py-2 text-start text-xs font-semibold text-muted">{head}</th>
             {series.map((s) => (
-              <th key={s.key} scope="col" className="px-3 py-2 text-end text-xs font-bold text-text">{s.name}</th>
+              <th key={s.key} scope="col" className="px-3 py-2 text-end text-xs font-semibold text-muted">{s.name}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.key} className="border-b border-b-hair border-line last:border-b-0">
+            <tr key={r.key} className="border-b border-line last:border-b-0">
               <th scope="row" className="px-3 py-1.5 text-start font-normal">{r.label}</th>
               {series.map((s) => (
                 <td key={s.key} className="px-3 py-1.5 text-end tabular-nums" dir="ltr">{typeof r.values[s.key] === 'number' ? formatValue(r.values[s.key] as number) : '—'}</td>
@@ -188,11 +188,19 @@ export function ColumnChartCard({
         <figure dir="ltr" aria-label={caption} style={{ height }} className="w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={rows.map((r, i) => ({ ...r, i }))} barGap={2} barCategoryGap="24%" margin={{ top: 22, right: 8, bottom: 0, left: 8 }}>
+              <defs>
+                {series.map((s) => (
+                  <linearGradient key={s.key} id={`col-${s.slot}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={colors[`series-${s.slot}`]} stopOpacity={1} />
+                    <stop offset="100%" stopColor={colors[`series-${s.slot}`]} stopOpacity={0.55} />
+                  </linearGradient>
+                ))}
+              </defs>
               <CartesianGrid vertical={false} stroke={colors.line} />
-              <XAxis dataKey="i" tickFormatter={(i) => iso(labelOf(Number(i)))} interval={0} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={{ stroke: colors.border, strokeWidth: 3 }} tickLine={false} height={28} />
+              <XAxis dataKey="i" tickFormatter={(i) => iso(labelOf(Number(i)))} interval={0} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={{ stroke: colors.border, strokeWidth: 1 }} tickLine={false} height={28} />
               <YAxis ticks={ticks} domain={[0, ticks[ticks.length - 1]]} interval={0} tickFormatter={(v) => iso(formatCompact(Number(v)))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={false} tickLine={false} width={60} />
               <Tooltip
-                cursor={{ fill: colors['surface-2'] }}
+                cursor={{ fill: colors['surface-2'], fillOpacity: 0.6, radius: 8 } as never}
                 isAnimationActive={false}
                 content={(p) => (p.active && p.payload?.length ? <Readout heading={labelOf(Number(p.label))} series={series} colors={colors} payload={p.payload as never} formatValue={formatValue} /> : null)}
               />
@@ -201,8 +209,9 @@ export function ColumnChartCard({
                   key={s.key}
                   dataKey={s.key}
                   name={s.name}
-                  fill={colors[`series-${s.slot}`]}
-                  maxBarSize={44}
+                  fill={`url(#col-${s.slot})`}
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={36}
                   isAnimationActive={false}
                   label={(p: { index?: number; x?: number | string; y?: number | string; width?: number | string; value?: unknown }) => {
                     // newest period only, and only when the figure fits over its column
@@ -271,7 +280,7 @@ export function LineChartCard({
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: endRoom, bottom: 4, left: 8 }}>
               <CartesianGrid vertical={false} stroke={colors.line} />
-              <XAxis dataKey={xKey} tickFormatter={(x) => iso(formatX(String(x)))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={{ stroke: colors.border, strokeWidth: 3 }} tickLine={false} minTickGap={24} />
+              <XAxis dataKey={xKey} tickFormatter={(x) => iso(formatX(String(x)))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={{ stroke: colors.border, strokeWidth: 1 }} tickLine={false} minTickGap={24} />
               <YAxis tickFormatter={(v) => iso(formatValue(Number(v)))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={false} tickLine={false} width={84} />
               <Tooltip
                 cursor={{ stroke: colors.text, strokeWidth: 1 }}

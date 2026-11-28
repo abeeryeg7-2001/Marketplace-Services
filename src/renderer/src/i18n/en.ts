@@ -1,6 +1,6 @@
 // English strings. Source of truth for keys; ar.ts must have the same shape.
 export const en = {
-  app: { name: 'Marsad', tagline: 'Your Amazon and Noon stores, watched from one desk' },
+  app: { name: 'Marsad', short: 'Amazon · Noon', tagline: 'Your Amazon and Noon stores, watched from one desk' },
   common: {
     save: 'Save', saving: 'Saving…', cancel: 'Cancel', delete: 'Delete', edit: 'Edit', add: 'Add', close: 'Close',
     search: 'Search', clear: 'Clear', refresh: 'Refresh', loading: 'Loading…', retry: 'Try again', back: 'Back',
@@ -30,7 +30,7 @@ export const en = {
   dashboard: {
     title: 'Dashboard', subtitle: 'How every store is doing, side by side',
     sales: 'Sales', orders: 'Orders', aov: 'Average order', products: 'Active products', units: 'Units sold',
-    vsPrevious: '{change} vs previous period', noPrevious: 'No earlier data to compare',
+    vsPrevious: '{change} vs previous period', noPrevious: 'No earlier data to compare', vsPreviousShort: 'vs previous period',
     mixedCurrency: 'Totals mix currencies, so sales are shown per store.',
     storeFilter: 'Stores', allStores: 'All stores', totals: 'Totals',
     storeCard: { orders: 'Orders', sales: 'Sales', aov: 'Avg order', products: 'Active products', statuses: 'Orders by status', off: 'This store is turned off in Settings.' },

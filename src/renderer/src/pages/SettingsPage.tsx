@@ -72,7 +72,7 @@ function Stores() {
   return (
     <div className="max-w-2xl space-y-4">
       <p className="text-base text-muted">{t('settings.storesHint')}</p>
-      <ul className="divide-y divide-border border border-border">
+      <ul className="divide-y divide-border overflow-hidden rounded-md border border-border">
         {ALL.map(({ m, c }) => {
           const s = stores.find((x) => x.marketplace === m && x.country === c)
           return (
@@ -132,7 +132,7 @@ function FeeRow({ fee, onChanged, canDelete }: { fee: FeeProfile; onChanged: () 
     if (r.ok) { toast(t('common.saved')); onChanged() } else toast(t('common.unknownError', { detail: r.error }), 'error')
   }
   return (
-    <div className="grid grid-cols-2 items-end gap-3 border border-border p-3 md:grid-cols-4 xl:grid-cols-8">
+    <div className="grid grid-cols-2 items-end gap-3 rounded-lg border border-border bg-surface/50 p-4 md:grid-cols-4 xl:grid-cols-8">
       <Field label={t('settings.fees.name')} className="col-span-2"><Input dir="auto" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></Field>
       <Field label={t('settings.fees.referral')}><Input dir="ltr" inputMode="decimal" value={v.referral} onChange={(e) => setV({ ...v, referral: e.target.value })} /></Field>
       <Field label={t('settings.fees.minReferral')}><Input dir="ltr" inputMode="decimal" value={v.min} onChange={(e) => setV({ ...v, min: e.target.value })} /></Field>
@@ -221,7 +221,7 @@ function Data() {
   const [busy, setBusy] = useState<string | null>(null)
   return (
     <div className="max-w-2xl space-y-5">
-      <div className="flex items-start gap-3 border border-border p-4">
+      <div className="flex items-start gap-3 rounded-lg border border-border bg-surface/50 p-4">
         <Database className="mt-0.5 h-5 w-5 text-muted" aria-hidden />
         <div className="min-w-0">
           <p className="font-semibold">{t('settings.data.folder')}</p>
@@ -257,7 +257,7 @@ function Data() {
 function Row({ icon, title, hint, action }: { icon: ReactNode; title: string; hint: string; action: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-4 border-b border-border pb-4">
-      <span className="flex h-9 w-9 items-center justify-center bg-surface-2 text-muted" aria-hidden>{icon}</span>
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-highlight/10 text-gold ring-1 ring-highlight/40" aria-hidden>{icon}</span>
       <div className="min-w-[240px] flex-1">
         <p className="font-semibold">{title}</p>
         <p className="text-sm text-muted">{hint}</p>

@@ -105,10 +105,10 @@ export function ProductsPage() {
     <div>
       <PageHeader title={t('products.title')} subtitle={t('products.subtitle')} actions={<Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => navigate('/products/new')}>{t('products.new')}</Button>} />
       <div className="mb-5 grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatTile loading={stats.loading} label={t('products.stats.total')} value={st ? formatNumber(st.total, lang) : '…'} icon={<Boxes className="h-4 w-4" />} tone="sand" />
-        <StatTile loading={stats.loading} label={t('products.stats.active')} value={st ? formatNumber(st.active, lang) : '…'} icon={<CheckCircle2 className="h-4 w-4" />} tone="green" />
-        <StatTile loading={stats.loading} label={t('products.stats.issues')} value={st ? formatNumber(st.withIssues, lang) : '…'} icon={<AlertTriangle className="h-4 w-4" />} tone="saffron" />
-        <StatTile loading={stats.loading} label={t('products.stats.out')} value={st ? formatNumber(st.outOfStock, lang) : '…'} hint={st && st.lowStock ? `${t('products.stats.low')}: ${formatNumber(st.lowStock, lang)}` : undefined} icon={<PackageX className="h-4 w-4" />} tone="clay" />
+        <StatTile loading={stats.loading} label={t('products.stats.total')} value={st ? formatNumber(st.total, lang) : '…'} icon={<Boxes className="h-4 w-4" />} tone="sky" />
+        <StatTile loading={stats.loading} label={t('products.stats.active')} value={st ? formatNumber(st.active, lang) : '…'} icon={<CheckCircle2 className="h-4 w-4" />} tone="emerald" />
+        <StatTile loading={stats.loading} label={t('products.stats.issues')} value={st ? formatNumber(st.withIssues, lang) : '…'} icon={<AlertTriangle className="h-4 w-4" />} tone="gold" />
+        <StatTile loading={stats.loading} label={t('products.stats.out')} value={st ? formatNumber(st.outOfStock, lang) : '…'} hint={st && st.lowStock ? `${t('products.stats.low')}: ${formatNumber(st.lowStock, lang)}` : undefined} icon={<PackageX className="h-4 w-4" />} tone="rose" />
       </div>
       <Card className="p-0">
         <div className="flex flex-wrap items-center gap-2 border-b border-border p-4">

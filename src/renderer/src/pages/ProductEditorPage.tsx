@@ -175,7 +175,7 @@ export function ProductEditorPage({ id }: { id: string | null }) {
                 const l = form.listings[s.id] ?? emptyListing()
                 const e = (f: string) => err(`listings.${s.id}.${f}`)
                 return (
-                  <section key={s.id} className={cn('border p-4', l.on ? 'border-border' : 'border-dashed border-border')} aria-labelledby={`st-${s.id}`}>
+                  <section key={s.id} className={cn('rounded-lg border p-4 transition-colors', l.on ? 'border-highlight/30 bg-highlight/[0.03]' : 'border-dashed border-border')} aria-labelledby={`st-${s.id}`}>
                     <div className="flex items-center gap-2">
                       <MarketDot marketplace={s.marketplace} />
                       <h3 id={`st-${s.id}`} className="flex-1 text-md font-semibold">{label(s.id)}</h3>
@@ -289,7 +289,7 @@ function WatchesEditor({ product, onChanged }: { product: ProductDetail; onChang
     <div className="space-y-5">
       <Banner tone="info">{t('editor.competitorsHint')}</Banner>
       {product.watches.length > 0 && <ul className="divide-y divide-border">{product.watches.map(row)}</ul>}
-      <section aria-labelledby="add-comp" className="border border-border p-4">
+      <section aria-labelledby="add-comp" className="rounded-lg border border-border bg-surface/50 p-4">
         <h3 id="add-comp" className="mb-3 text-md font-semibold">{t('editor.addCompetitor')}</h3>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-[2fr_1fr]">
           <Field label={t('editor.competitorUrl')} hint={t('prices.urlHint')}><Input dir="ltr" type="url" value={url} onChange={(e) => { setUrl(e.target.value.trim()); setTest(null) }} placeholder="https://www.amazon.eg/dp/…" /></Field>

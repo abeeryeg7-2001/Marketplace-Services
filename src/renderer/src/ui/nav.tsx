@@ -1,4 +1,5 @@
-import { useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn, focusRing } from './core'
 
 /** Arrow-key handling shared by tabs and chips. In RTL, Left moves forward. */
@@ -23,8 +24,11 @@ function useRovingKeys<T extends string>(values: T[], current: T, onChange: (v: 
 
 export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }: { tabs: Array<{ value: T; label: string; icon?: ReactNode }>; value: T; onChange: (v: T) => void; label: string; idBase: string }) {
   const { refs, onKeyDown } = useRovingKeys(tabs.map((t) => t.value), value, onChange)
+  const pillId = useId()
+  const still = useReducedMotion()
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1.5 overflow-x-auto overflow-y-hidden border-b border-border" onKeyDown={onKeyDown}>
+    // a segmented track; the selected tab's gold-lit pill slides to it
+    <div role="tablist" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-surface/60 p-1 backdrop-blur" onKeyDown={onKeyDown}>
       {tabs.map((t, i) => {
         const active = t.value === value
         return (
@@ -40,14 +44,23 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }:
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.value)}
             className={cn(
-              // tabs are tiles standing on the rule; the selected one is filled and wears a saffron cap
-              '-mb-[2px] inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap border border-b-0 px-4 text-base transition-colors duration-fast',
+              'relative inline-flex min-h-[38px] items-center gap-2 whitespace-nowrap rounded-full px-4 text-base transition-colors duration-fast',
               focusRing,
-              active ? 'border-border border-t-6 border-t-highlight bg-surface font-semibold text-text' : 'border-transparent text-muted hover:border-border hover:text-text'
+              active ? 'font-semibold text-on-primary' : 'text-muted hover:text-text'
             )}
           >
-            {t.icon}
-            {t.label}
+            {active && (
+              <motion.span
+                layoutId={pillId}
+                transition={still ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                aria-hidden
+                className="absolute inset-0 rounded-full bg-primary bg-gradient-to-b from-white/25 to-white/0 shadow-glow"
+              />
+            )}
+            <span className="relative inline-flex items-center gap-2">
+              {t.icon}
+              {t.label}
+            </span>
           </button>
         )
       })}
@@ -57,7 +70,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }:
 
 export function TabPanel({ idBase, value, children }: { idBase: string; value: string; children: ReactNode }) {
   return (
-    <div role="tabpanel" id={`${idBase}-panel`} aria-labelledby={`${idBase}-tab-${value}`} className="pt-5">
+    <div role="tabpanel" id={`${idBase}-panel`} aria-labelledby={`${idBase}-tab-${value}`} className="pt-6">
       {children}
     </div>
   )
@@ -80,9 +93,9 @@ export function FilterChips<T extends string>({ options, value, onChange, label 
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              'inline-flex min-h-[44px] items-center gap-2 border border-border px-4 text-base transition-colors duration-fast',
+              'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-base transition-all duration-fast',
               focusRing,
-              selected ? 'bg-primary font-semibold text-on-primary' : 'bg-surface text-text hover:bg-surface-2'
+              selected ? 'border-highlight/60 bg-highlight/15 font-semibold text-text shadow-glow' : 'border-border bg-surface/60 text-muted backdrop-blur hover:border-highlight/40 hover:text-text'
             )}
           >
             {o.dot}

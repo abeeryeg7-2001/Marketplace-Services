@@ -104,7 +104,7 @@ export function PricesPage() {
         {running && progress && <Card className="py-4"><ProgressBar value={progress.done} max={progress.queued} label={t('prices.checking', { done: progress.done, total: progress.queued })} /></Card>}
         {progress?.pausedHosts.map((p) => <Banner key={p.host} tone="warning">{t('prices.paused', { host: p.host, time: formatDate(p.until, lang, true) })}</Banner>)}
         <Banner tone="info">{t('prices.politeNote')}</Banner>
-        <details className="border border-border bg-surface px-4 py-3 text-sm">
+        <details className="glass rounded-md px-4 py-3 text-sm">
           <summary className="cursor-pointer font-semibold">{t('common.more')}</summary>
           <p className="mt-2 text-muted">{t('prices.tosNote')}</p>
         </details>

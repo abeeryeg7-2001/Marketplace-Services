@@ -112,7 +112,7 @@ function OrderDrawer({ id, onClose }: { id: string | null; onClose: () => void }
           </dl>
           <section>
             <h3 className="mb-2 text-sm font-semibold">{t('orders.items')}</h3>
-            <ul className="divide-y divide-border border border-border">
+            <ul className="divide-y divide-border overflow-hidden rounded-md border border-border">
               {o.items.map((i) => (
                 <li key={i.id} className="p-3">
                   {i.productId ? <a href={`#/products/${i.productId}`} onClick={onClose} className="font-medium hover:text-accent" dir="auto">{i.title || i.sellerSku}</a> : <span className="font-medium" dir="auto">{i.title || i.sellerSku}</span>}

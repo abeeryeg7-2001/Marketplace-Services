@@ -14,12 +14,12 @@ export function DataTable<T>({ columns, rows, rowKey, caption, onRowClick, loadi
   if (!loading && rows.length === 0 && empty) return <>{empty}</>
   return (
     <div className={cn('overflow-x-auto transition-opacity', loading && 'opacity-60')} aria-busy={loading || undefined}>
-      <table className="w-full border-collapse text-base">
+      <table className="w-full border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-border bg-surface-2">
+          <tr className="border-b border-border">
             {columns.map((c) => (
-              <th key={c.key} scope="col" className={cn('whitespace-nowrap px-4 py-3 text-start text-xs font-bold text-text', c.numeric && 'text-end', c.className)}>
+              <th key={c.key} scope="col" className={cn('whitespace-nowrap px-3.5 py-3.5 text-start text-xs font-semibold text-muted', c.numeric && 'text-end', c.className)}>
                 {c.header}
               </th>
             ))}
@@ -33,11 +33,11 @@ export function DataTable<T>({ columns, rows, rowKey, caption, onRowClick, loadi
               onKeyDown={onRowClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(r) } } : undefined}
               tabIndex={onRowClick ? 0 : undefined}
               aria-label={onRowClick && rowLabel ? rowLabel(r) : undefined}
-              // rows are ruled with the soft grout line, not ink, so dense tables stay calm
-              className={cn('border-b border-b-hair border-line last:border-b-0', onRowClick && 'cursor-pointer hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none focus-visible:shadow-[inset_4px_0_0_rgb(var(--c-accent))] rtl:focus-visible:shadow-[inset_-4px_0_0_rgb(var(--c-accent))]')}
+              // hairline rows; the hovered or focused row lights up with a gold bar at the reading start
+              className={cn('border-b border-line transition-colors duration-fast last:border-b-0', onRowClick && 'cursor-pointer hover:bg-highlight/[0.06] focus-visible:bg-highlight/[0.08] focus-visible:outline-none focus-visible:shadow-[inset_3px_0_0_rgb(var(--c-gold))] rtl:focus-visible:shadow-[inset_-3px_0_0_rgb(var(--c-gold))]')}
             >
               {columns.map((c) => (
-                <td key={c.key} className={cn('px-4 py-3 align-middle', c.numeric && 'text-end tabular-nums', c.className)}>
+                <td key={c.key} className={cn('px-3.5 py-3 align-middle', c.numeric && 'text-end tabular-nums', c.className)}>
                   {c.cell(r)}
                 </td>
               ))}

@@ -1,36 +1,37 @@
 {
-  "_about": "Zellige (dark): the same roles at night.",
+  "_about": "Thuraya dark (the signature theme): navy-black void, pale gold as the single voltage colour, ice blue as the cool accent, glass panels over a live constellation.",
   "color": {
-    "bg": "#131813",
-    "surface": "#1b221c",
-    "surface-2": "#2b3327",
-    "border": "#d9cfb6",
-    "line": "#3a4438",
-    "border-input": "#b9ae98",
-    "text": "#f3ecdc",
-    "text-muted": "#b9ae98",
-    "primary": "#f3ecdc",
-    "on-primary": "#131813",
-    "accent": "#6cc79a",
-    "on-accent": "#0d1a12",
-    "accent-soft": "#1f3a2b",
-    "highlight": "#e8b04a",
-    "on-highlight": "#1a1714",
-    "slab": "#0f2a1d",
-    "on-slab": "#f3ecdc",
-    "on-slab-muted": "#a9bfae",
-    "danger": "#f08a6b",
-    "on-danger": "#2a0f08",
-    "danger-soft": "#3b1d14",
-    "success": "#7fd3a5",
-    "success-soft": "#173524",
-    "warning": "#f0c46a",
-    "warning-soft": "#3a2c0e",
-    "series-1": "#3fae86",
-    "series-2": "#c9852a",
-    "series-3": "#5b8fe0",
-    "series-4": "#7fa03c",
-    "series-5": "#c27cbd"
+    "bg": "#05060b",
+    "surface": "#0c0f1a",
+    "surface-2": "#151b2c",
+    "border": "#232a40",
+    "line": "#1b2134",
+    "border-input": "#5f6987",
+    "text": "#f2f4fb",
+    "text-muted": "#9aa3bc",
+    "primary": "#e6c879",
+    "on-primary": "#0e1222",
+    "accent": "#7fc4ff",
+    "on-accent": "#06121f",
+    "accent-soft": "#10223a",
+    "gold": "#e6c879",
+    "highlight": "#e6c879",
+    "on-highlight": "#0e1222",
+    "slab": "#0a0d17",
+    "on-slab": "#f2f4fb",
+    "on-slab-muted": "#9aa3bc",
+    "danger": "#ff8a80",
+    "on-danger": "#2a0606",
+    "danger-soft": "#2a1217",
+    "success": "#5ee0a8",
+    "success-soft": "#0f2a22",
+    "warning": "#ffc560",
+    "warning-soft": "#2b2110",
+    "series-1": "#bd9434",
+    "series-2": "#4fa3ec",
+    "series-3": "#25b386",
+    "series-4": "#9a7cf0",
+    "series-5": "#ec6f5a"
   },
   "pairs": [
     [
@@ -56,6 +57,10 @@
     [
       "text",
       "warning-soft"
+    ],
+    [
+      "text",
+      "success-soft"
     ],
     [
       "text-muted",
@@ -92,6 +97,18 @@
     [
       "on-slab-muted",
       "slab"
+    ],
+    [
+      "gold",
+      "bg"
+    ],
+    [
+      "gold",
+      "surface"
+    ],
+    [
+      "gold",
+      "surface-2"
     ],
     [
       "accent",
@@ -140,11 +157,6 @@
       "ui"
     ],
     [
-      "border",
-      "surface",
-      "ui"
-    ],
-    [
       "accent",
       "surface",
       "ui"
@@ -154,5 +166,25 @@
       "slab",
       "ui"
     ]
-  ]
+  ],
+  "font": {
+    "sans": "\"Readex Pro Variable\", \"Readex Pro\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
+    "display": "\"Instrument Serif\", \"Amiri\", Georgia, \"Times New Roman\", serif",
+    "mono": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 20,
+    "pill": 9999
+  },
+  "border-width": {
+    "hair": 1,
+    "focus": 2
+  },
+  "shadow": {
+    "card": "0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.85)",
+    "pop": "0 0 0 1px rgb(230 200 121 / 0.14), 0 32px 90px -24px rgb(0 0 0 / 0.95)",
+    "glow": "0 0 0 1px rgb(230 200 121 / 0.35), 0 0 28px -6px rgb(230 200 121 / 0.55)"
+  }
 }

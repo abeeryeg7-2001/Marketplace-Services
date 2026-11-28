@@ -41,10 +41,10 @@ function Showcase() {
     <div className="space-y-6">
       <PageHeader title={t('dashboard.title')} subtitle={t('dashboard.subtitle')} actions={<><Button icon={<RefreshCw className="h-4 w-4" />}>{t('common.refresh')}</Button><Button variant="primary" icon={<Plus className="h-4 w-4" />}>{t('products.new')}</Button></>} />
       <div className="grid grid-cols-4 gap-4">
-        <StatTile label={t('dashboard.sales')} value={formatMoney(2456200, 'EGP', lang)} hint={t('dashboard.vsPrevious', { change: '+12%' })} icon={<Wallet className="h-4 w-4" />} tone="sand" />
-        <StatTile label={t('dashboard.orders')} value="201" icon={<ShoppingBag className="h-4 w-4" />} tone="green" />
-        <StatTile label={t('products.stats.issues')} value="8" icon={<Boxes className="h-4 w-4" />} tone="saffron" />
-        <StatTile label={t('products.stats.out')} value="2" icon={<PackageX className="h-4 w-4" />} tone="clay" />
+        <StatTile label={t('dashboard.sales')} value={formatMoney(2456200, 'EGP', lang)} hint={t('dashboard.vsPrevious', { change: '+12%' })} icon={<Wallet className="h-4 w-4" />} tone="sky" />
+        <StatTile label={t('dashboard.orders')} value="201" icon={<ShoppingBag className="h-4 w-4" />} tone="emerald" />
+        <StatTile label={t('products.stats.issues')} value="8" icon={<Boxes className="h-4 w-4" />} tone="gold" />
+        <StatTile label={t('products.stats.out')} value="2" icon={<PackageX className="h-4 w-4" />} tone="rose" />
       </div>
       <Card>
         <CardTitle>Buttons · Pills · Chips</CardTitle>

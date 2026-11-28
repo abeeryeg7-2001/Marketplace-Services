@@ -29,20 +29,21 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', cl
         if (e.target === ref.current) onClose()
       }}
       className={cn(
-        'bg-surface p-0 text-text',
+        // glass sheets lit along the top edge; the drawer floats in from the reading end
+        'lit-edge border border-border bg-surface/90 p-0 text-text shadow-pop backdrop-blur-xl',
         drawer
-          ? 'm-0 ms-auto h-full max-h-none w-[480px] max-w-[92vw] border-s-4 border-border'
-          : cn('border border-border shadow-pop', size === 'lg' ? 'w-[760px] max-w-[94vw]' : 'w-[560px] max-w-[94vw]')
+          ? 'm-3 ms-auto h-[calc(100%-24px)] max-h-none w-[480px] max-w-[92vw] rounded-xl'
+          : cn('rounded-xl', size === 'lg' ? 'w-[760px] max-w-[94vw]' : 'w-[560px] max-w-[94vw]')
       )}
     >
       {open && (
         <div className={cn('flex flex-col', drawer ? 'h-full' : 'max-h-[86vh]')}>
-          <div className="flex items-center justify-between gap-4 border-b border-border bg-surface-2 px-5 py-3">
-            <h2 id={titleId} className="text-lg">{title}</h2>
+          <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
+            <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
             <IconButton label={closeLabel} icon={<X className="h-5 w-5" />} onClick={onClose} size="sm" />
           </div>
-          <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
-          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-4">{footer}</div>}
+          <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-border px-6 py-4">{footer}</div>}
         </div>
       )}
     </dialog>
@@ -102,11 +103,11 @@ export function ToastProvider({ children, closeLabel }: { children: ReactNode; c
               role={t.tone === 'error' ? 'alert' : 'status'}
               onMouseEnter={() => clearTimeout(timers.current.get(t.id))}
               onMouseLeave={() => schedule(t.id)}
-              className="pointer-events-auto flex items-start gap-3 border border-border bg-surface px-4 py-3 text-base shadow-pop"
+              className="lit-edge pointer-events-auto flex animate-fade-up items-start gap-3 rounded-lg border border-border bg-surface/90 px-4 py-3 text-base shadow-pop backdrop-blur-xl"
             >
               <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', t.tone === 'success' ? 'text-success' : t.tone === 'error' ? 'text-danger' : 'text-accent')} aria-hidden />
               <p className="flex-1 text-text">{t.text}</p>
-              <button type="button" onClick={() => remove(t.id)} aria-label={closeLabel} className="p-0.5 text-muted hover:text-text">
+              <button type="button" onClick={() => remove(t.id)} aria-label={closeLabel} className="rounded-full p-0.5 text-muted hover:text-text">
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </div>
