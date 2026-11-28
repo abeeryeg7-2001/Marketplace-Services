@@ -9,7 +9,7 @@ const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 
 export const test = base.extend<{ dataDir: string; app: ElectronApplication; page: Page }>({
   dataDir: async ({}, use) => {
-    const dir = mkdtempSync(join(tmpdir(), 'seller-desk-e2e-'))
+    const dir = mkdtempSync(join(tmpdir(), 'marsad-e2e-'))
     await use(dir)
     rmSync(dir, { recursive: true, force: true })
   },
@@ -17,7 +17,7 @@ export const test = base.extend<{ dataDir: string; app: ElectronApplication; pag
     const app = await _electron.launch({
       args: ['--no-sandbox', join(ROOT, 'out/main/index.js')],
       cwd: ROOT,
-      env: { ...process.env, SELLER_DESK_DATA_DIR: dataDir, SELLER_DESK_E2E_FAST: '1', SELLER_DESK_E2E_FETCH_DIR: join(ROOT, 'e2e/pages') }
+      env: { ...process.env, MARSAD_DATA_DIR: dataDir, MARSAD_E2E_FAST: '1', MARSAD_E2E_FETCH_DIR: join(ROOT, 'e2e/pages') }
     })
     await use(app)
     await app.close()

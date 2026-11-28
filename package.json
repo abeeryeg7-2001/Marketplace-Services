@@ -1,8 +1,8 @@
 {
-  "name": "seller-desk",
+  "name": "marsad",
   "version": "0.1.0",
   "private": true,
-  "description": "Desktop dashboard for your Amazon and Noon stores",
+  "description": "Desktop dashboard for your own Amazon and Noon stores",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -44,5 +44,6 @@
     "read-excel-file": "^9.3.20",
     "recharts": "^3.11.2"
   },
-  "author": "Seller Desk"
+  "author": "Marsad",
+  "productName": "Marsad"
 }

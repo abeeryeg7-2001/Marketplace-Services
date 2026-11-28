@@ -15,7 +15,7 @@ function pricesSession() {
   const ses = session.fromPartition('persist:prices')
   if (!configured) {
     // The plain Chromium user agent, without the app and Electron tokens
-    const ua = app.userAgentFallback.replace(/\s(Electron|seller-desk|Seller Desk)\/[\d.]+/gi, '')
+    const ua = app.userAgentFallback.replace(/\s(Electron|marsad|Marsad)\/[\d.]+/gi, '')
     ses.setUserAgent(ua)
     configured = true
   }

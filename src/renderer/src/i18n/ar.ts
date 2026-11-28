@@ -2,7 +2,7 @@ import type { Dict } from './en'
 
 // Arabic strings. Same keys as en.ts (the type enforces it).
 export const ar: Dict = {
-  app: { name: 'مكتب البائع', tagline: 'متاجرك على أمازون ونون في مكان واحد' },
+  app: { name: 'مرصد', tagline: 'متاجرك على أمازون ونون تحت عينك من مكان واحد' },
   common: {
     save: 'حفظ', saving: 'جارٍ الحفظ…', cancel: 'إلغاء', delete: 'حذف', edit: 'تعديل', add: 'إضافة', close: 'إغلاق',
     search: 'بحث', clear: 'مسح', refresh: 'تحديث', loading: 'جارٍ التحميل…', retry: 'حاول مرة أخرى', back: 'رجوع',

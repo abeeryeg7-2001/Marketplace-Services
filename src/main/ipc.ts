@@ -89,7 +89,7 @@ export function registerIpc(ctx: AppContext, getWindow: () => BrowserWindow | nu
   }
 
   // End-to-end tests only: serve product pages from fixture files and skip the polite delay.
-  const fixtureDir = process.env.SELLER_DESK_E2E_FETCH_DIR
+  const fixtureDir = process.env.MARSAD_E2E_FETCH_DIR
   const fetcher: FetchPage = fixtureDir
     ? async (url) => {
         const id = url.split('/').filter(Boolean).pop()!.replace(/[^\w-]/g, '')
@@ -99,7 +99,7 @@ export function registerIpc(ctx: AppContext, getWindow: () => BrowserWindow | nu
         return { status, finalUrl: url, body: existsSync(file) ? readFileSync(file, 'utf8') : '' }
       }
     : fetchPage
-  const queueOpts = process.env.SELLER_DESK_E2E_FAST ? { minGapMs: 0, jitterMs: 0 } : {}
+  const queueOpts = process.env.MARSAD_E2E_FAST ? { minGapMs: 0, jitterMs: 0 } : {}
   const queue = new PriceQueue(ctx.db, fetcher, {
     progress: (p: PriceProgress) => send('prices:progress', p),
     done: (alerts) => {
@@ -362,7 +362,7 @@ export function registerIpc(ctx: AppContext, getWindow: () => BrowserWindow | nu
   h('data:backup', async () => {
     try {
       const win = getWindow()
-      const name = `seller-desk-backup-${new Date().toISOString().slice(0, 10)}.sqlite`
+      const name = `marsad-backup-${new Date().toISOString().slice(0, 10)}.sqlite`
       const opts = { defaultPath: name, filters: [{ name: 'Backup', extensions: ['sqlite'] }] }
       const res = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts)
       if (res.canceled || !res.filePath) return null

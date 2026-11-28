@@ -7,7 +7,7 @@ import { getSettings } from './repo/core'
 import { registerIpc, type AppContext } from './ipc'
 
 // Tests and portable setups can point the app at another data folder.
-if (process.env.SELLER_DESK_DATA_DIR) app.setPath('userData', process.env.SELLER_DESK_DATA_DIR)
+if (process.env.MARSAD_DATA_DIR) app.setPath('userData', process.env.MARSAD_DATA_DIR)
 
 let win: BrowserWindow | null = null
 
@@ -31,7 +31,7 @@ function createWindow(db: Db): BrowserWindow {
     minWidth: 1100,
     minHeight: 700,
     show: false,
-    title: settings.lang === 'ar' ? 'مكتب البائع' : 'Seller Desk',
+    title: settings.lang === 'ar' ? 'مرصد' : 'Marsad',
     backgroundColor: settings.theme === 'dark' ? '#111413' : '#f5f4ef',
     autoHideMenuBar: true,
     webPreferences: { preload: join(__dirname, '../preload/index.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
@@ -54,7 +54,7 @@ function createWindow(db: Db): BrowserWindow {
 function start() {
   const dir = app.getPath('userData')
   mkdirSync(dir, { recursive: true })
-  const dataPath = join(dir, 'seller-desk.sqlite')
+  const dataPath = join(dir, 'marsad.sqlite')
   const ctx: AppContext = {
     db: openDb(dataPath),
     dataPath,
@@ -67,7 +67,7 @@ function start() {
       const probe = new DatabaseSync(src, { readOnly: true })
       try {
         const v = probe.prepare("select value from meta where key = 'schema_version'").get() as { value: string } | undefined
-        if (!v) throw new Error('This file is not a Seller Desk backup.')
+        if (!v) throw new Error('This file is not a Marsad backup.')
         probe.prepare('select count(*) from products').get()
       } finally {
         probe.close()

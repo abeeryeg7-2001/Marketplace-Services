@@ -1,6 +1,6 @@
 // English strings. Source of truth for keys; ar.ts must have the same shape.
 export const en = {
-  app: { name: 'Seller Desk', tagline: 'Your Amazon and Noon stores in one place' },
+  app: { name: 'Marsad', tagline: 'Your Amazon and Noon stores, watched from one desk' },
   common: {
     save: 'Save', saving: 'Saving…', cancel: 'Cancel', delete: 'Delete', edit: 'Edit', add: 'Add', close: 'Close',
     search: 'Search', clear: 'Clear', refresh: 'Refresh', loading: 'Loading…', retry: 'Try again', back: 'Back',

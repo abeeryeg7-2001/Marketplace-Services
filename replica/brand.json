@@ -1,0 +1,7 @@
+{
+  "name": "Marsad",
+  "name_ar": "مرصد",
+  "avoid": ["Connecto", "كونكتو", "Connecto Studio", "Bakam", "Ehsebly", "Connecto-me"],
+  "domains": ["connecto-me.com", "platform.connecto-me.com"],
+  "colors": ["#2563eb", "#001866", "#0141ff", "#021563", "#edf2fe"]
+}
