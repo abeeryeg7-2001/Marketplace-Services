@@ -36,6 +36,7 @@ export const ar: Dict = {
     mixedCurrency: 'الإجماليات تجمع أكثر من عملة، لذلك تظهر المبيعات لكل متجر على حدة.',
     storeFilter: 'المتاجر', allStores: 'كل المتاجر',
     storeCard: { orders: 'الطلبات', sales: 'المبيعات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', off: 'هذا المتجر متوقف من الإعدادات.' },
+    ordersChartTitle: 'الطلبات اليومية', ordersChartCaption: 'الطلبات اليومية لكل متجر', otherStores: 'متاجر أخرى',
     chartTitle: 'المبيعات اليومية', chartEmpty: 'لا توجد مبيعات في هذه الفترة.', chartCaption: 'المبيعات اليومية لكل متجر',
     lowStock: 'مخزون منخفض', lowStockEmpty: 'لا يوجد منتج مخزونه منخفض.', lowStockLine: 'متبقٍ {qty} · التنبيه عند {threshold}',
     topProducts: 'الأكثر مبيعًا', topEmpty: 'لا توجد مبيعات في هذه الفترة بعد.', unitsSold: 'بيع {n}',
@@ -136,7 +137,14 @@ export const ar: Dict = {
     chars: '{n} / {limit}', bytes: '{n} / {limit} بايت', overLimit: 'تجاوز الحد الاسترشادي لـ {marketplace}',
     translateTo: 'ترجم إلى {lang}', saveDraft: 'حفظ كمسودة', drafts: 'المسودات المحفوظة', draftsEmpty: 'لا توجد مسودات محفوظة بعد.',
     draftSaved: 'تم حفظ المسودة', checkNote: 'راجع كل معلومة قبل النشر. الكاتب لا يعرف إلا ما تخبره به.',
-    needName: 'أضف اسم المنتج.', needFeatures: 'أضف معلومة واحدة على الأقل عن المنتج.', lang: { ar: 'العربية', en: 'الإنجليزية' }
+    needName: 'أضف اسم المنتج.', needFeatures: 'أضف معلومة واحدة على الأقل عن المنتج.', lang: { ar: 'العربية', en: 'الإنجليزية' },
+    errors: {
+      badKey: 'لم تقبل Anthropic مفتاح API. راجعه في الإعدادات.', forbidden: 'هذا المفتاح غير مسموح له باستخدام هذا النموذج.', model: 'هذا النموذج غير متاح لهذا المفتاح. اختر نموذجًا آخر من الإعدادات.',
+      rateLimited: 'طلبات كثيرة في الوقت الحالي. انتظر دقيقة وحاول مرة أخرى.', overloaded: 'خوادم Anthropic مشغولة الآن. حاول بعد دقيقة.', timeout: 'استغرق الطلب وقتًا طويلًا. حاول مرة أخرى.',
+      network: 'تعذر الوصول إلى Anthropic. تحقق من اتصالك بالإنترنت.', billing: 'حسابك في Anthropic يحتاج إلى رصيد أو وسيلة دفع.', refused: 'رفض النموذج كتابة هذا العرض.',
+      truncated: 'وصل العرض ناقصًا. حاول مرة أخرى بمعلومات أقل.', badOutput: 'تعذرت قراءة الرد. حاول مرة أخرى.', badRequest: 'رفضت Anthropic الطلب.', noKey: 'أضف مفتاح API من الإعدادات أولًا.'
+    },
+    fallbackNote: 'إذا رفض النموذج طلبًا، تعيد Anthropic المحاولة تلقائيًا مرة واحدة على نموذج آخر.'
   },
   alerts: {
     title: 'التنبيهات', markAll: 'تحديد الكل كمقروء', empty: 'لا توجد تنبيهات جديدة.',

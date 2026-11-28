@@ -34,6 +34,7 @@ export const en = {
     mixedCurrency: 'Totals mix currencies, so sales are shown per store.',
     storeFilter: 'Stores', allStores: 'All stores',
     storeCard: { orders: 'Orders', sales: 'Sales', aov: 'Avg order', products: 'Active products', off: 'This store is turned off in Settings.' },
+    ordersChartTitle: 'Orders by day', ordersChartCaption: 'Daily orders per store', otherStores: 'Other stores',
     chartTitle: 'Sales by day', chartEmpty: 'No sales in this period.', chartCaption: 'Daily sales per store',
     lowStock: 'Running low', lowStockEmpty: 'Nothing is running low.', lowStockLine: '{qty} left · alert at {threshold}',
     topProducts: 'Best sellers', topEmpty: 'No sales yet in this period.', unitsSold: '{n} sold',
@@ -134,7 +135,14 @@ export const en = {
     chars: '{n} / {limit}', bytes: '{n} / {limit} bytes', overLimit: 'Over the {marketplace} guide limit',
     translateTo: 'Translate to {lang}', saveDraft: 'Save draft', drafts: 'Saved drafts', draftsEmpty: 'No saved drafts yet.',
     draftSaved: 'Draft saved', checkNote: 'Check every claim before you publish. The writer only knows what you tell it.',
-    needName: 'Add the product name.', needFeatures: 'Add at least one fact about the product.', lang: { ar: 'Arabic', en: 'English' }
+    needName: 'Add the product name.', needFeatures: 'Add at least one fact about the product.', lang: { ar: 'Arabic', en: 'English' },
+    errors: {
+      badKey: 'Anthropic did not accept the API key. Check it in Settings.', forbidden: 'This key is not allowed to use that model.', model: 'That model is not available to this key. Pick another in Settings.',
+      rateLimited: 'Too many requests for now. Wait a minute and try again.', overloaded: 'Anthropic is busy right now. Try again in a minute.', timeout: 'The request took too long. Try again.',
+      network: 'Could not reach Anthropic. Check your internet connection.', billing: 'Your Anthropic account needs credit or a payment method.', refused: 'The model declined to write this listing.',
+      truncated: 'The listing came back cut short. Try again with fewer facts.', badOutput: 'The answer could not be read. Try again.', badRequest: 'Anthropic rejected the request.', noKey: 'Add your API key in Settings first.'
+    },
+    fallbackNote: 'If the model declines a request, Anthropic retries it once on another model automatically.'
   },
   alerts: {
     title: 'Alerts', markAll: 'Mark all as read', empty: 'You are all caught up.',

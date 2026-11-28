@@ -42,7 +42,7 @@ strict CSP, no remote content loaded into windows.
 
 ## Schema
 
-Tables: 11 (+ meta). See `replica/schema.sql`. Access rules: single local user;
+Tables: 11 (+ meta). See `src/main/db/001_init.sql` (the first migration). Access rules: single local user;
 the data file lives in Electron's `userData` folder and is protected by OS file
 permissions. All money is integer minor units with a currency column. All times
 are UTC ISO strings; the UI shows Cairo/Riyadh/Dubai local time per store.

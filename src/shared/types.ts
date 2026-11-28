@@ -91,7 +91,14 @@ export interface ProductInput {
   costCurrency: Currency
   lowStockThreshold: number | null
   notes: string
-  listings: Array<Omit<Listing, 'id' | 'productId'> & { id?: string }>
+  listings: Array<Omit<Listing, 'id' | 'productId'> & { id?: string; watchOwn?: boolean }>
+}
+
+/** A field-level validation failure: `code` is an i18n key, `field` names the input. */
+export interface FieldErrorInfo {
+  field: string
+  code: string
+  params?: Record<string, string>
 }
 
 export interface ProductQuery {
@@ -171,7 +178,7 @@ export interface DashboardSummary {
   totals: { salesMinor: number; orders: number; aovMinor: number; products: number; units: number }
   previous: { salesMinor: number; orders: number }
   stores: StoreSummary[]
-  daily: Array<{ date: string } & Record<string, number>> // keys: storeId -> sales minor
+  daily: Array<{ date: string } & Record<string, number>> // keys: storeId -> sales minor, `${storeId}#n` -> orders counted
   lowStock: Array<{ productId: string; sku: string; name: string; storeId: string; quantity: number; threshold: number }>
   topProducts: Array<{ productId: string | null; title: string; units: number; salesMinor: number; currency: Currency }>
 }
@@ -326,7 +333,7 @@ export interface SetupInput {
   lang: Lang
 }
 
-export type Result<T> = { ok: true; data: T } | { ok: false; error: string; code?: string }
+export type Result<T> = { ok: true; data: T } | { ok: false; error: string; code?: string; fields?: FieldErrorInfo[] }
 
 // Everything the renderer can call. Implemented in src/main/ipc.ts, exposed by src/preload/index.ts.
 export interface Api {

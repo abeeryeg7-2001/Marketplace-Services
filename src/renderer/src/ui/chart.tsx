@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from 'recharts'
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { BarChart3, Table2 } from 'lucide-react'
 import { Card, cn, focusRing } from './core'
 
@@ -53,7 +53,7 @@ export function LineChartCard({
     return -1
   }
 
-  const Tip = ({ active, payload, label }: TooltipContentProps<number, string>) => {
+  const Tip = ({ active, payload, label }: { active?: boolean; payload?: ReadonlyArray<{ dataKey?: unknown; value?: unknown }>; label?: unknown }) => {
     if (!active || !payload?.length) return null
     return (
       <div className="rounded-md border border-border bg-surface px-3 py-2 text-sm shadow-pop">
@@ -71,6 +71,14 @@ export function LineChartCard({
         })}
       </div>
     )
+  }
+
+  const placed: number[] = []
+  const placeLabel = (y: number) => {
+    let yy = y
+    for (let guard = 0; guard < 10 && placed.some((p) => Math.abs(p - yy) < 14); guard++) yy += 14
+    placed.push(yy)
+    return yy
   }
 
   return (
@@ -108,7 +116,7 @@ export function LineChartCard({
               <CartesianGrid vertical={false} stroke={colors.border} strokeDasharray="0" />
               <XAxis dataKey={xKey} tickFormatter={(x) => formatX(String(x))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={{ stroke: colors.border }} tickLine={false} minTickGap={24} />
               <YAxis tickFormatter={(v) => formatValue(Number(v))} tick={{ fill: colors['text-muted'], fontSize: 12 }} axisLine={false} tickLine={false} width={84} />
-              <Tooltip content={Tip} cursor={{ stroke: colors['text-muted'], strokeWidth: 1 }} isAnimationActive={false} />
+              <Tooltip content={(p) => <Tip active={p.active} payload={p.payload as never} label={p.label} />} cursor={{ stroke: colors['text-muted'], strokeWidth: 1 }} isAnimationActive={false} />
               {series.map((s) => {
                 const li = lastIndex(s.key)
                 return (
@@ -127,7 +135,7 @@ export function LineChartCard({
                       series.length <= 4
                         ? (p: { index?: number; x?: number | string; y?: number | string }) =>
                             p.index === li ? (
-                              <text key={`l-${s.key}`} x={Number(p.x) + 8} y={Number(p.y) + 4} fontSize={12} fill={colors.text}>
+                              <text key={`l-${s.key}`} x={Number(p.x) + 8} y={placeLabel(Number(p.y) + 4)} fontSize={12} fill={colors.text}>
                                 {s.name}
                               </text>
                             ) : null
