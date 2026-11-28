@@ -111,7 +111,7 @@ export function registerIpc(ctx: AppContext, getWindow: () => BrowserWindow | nu
   h('settings:get', () => getSettings(ctx.db))
   h('settings:set', (patch: unknown) => {
     const s = setSettings(ctx.db, (patch && typeof patch === 'object' ? patch : {}) as Record<string, never>)
-    if (!AI_MODELS.includes(s.aiModel as (typeof AI_MODELS)[number])) return setSettings(ctx.db, { aiModel: AI_MODELS[0] })
+    if (!AI_MODELS.includes(s.aiModel)) return setSettings(ctx.db, { aiModel: AI_MODELS[0] })
     return s
   })
   h('setup:complete', (input: SetupInput) => {

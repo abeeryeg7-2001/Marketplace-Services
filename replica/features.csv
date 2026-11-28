@@ -1,42 +1,42 @@
 feature,area,priority,original,clone,notes
-First-run setup: country currency and marketplaces,onboarding,must,yes,no,original: sign up then choose country; clone: local first run with no account
-Demo data to explore before importing,onboarding,should,no,no,clone addition
-Dashboard summary: total sales orders average order value products,dashboard,must,yes,no,
-Dashboard card per marketplace with order status counts,dashboard,must,yes,no,shipped / pending / cancelled pills
-Dashboard date range filter,dashboard,must,yes,no,
-Dashboard marketplace filter,dashboard,must,yes,no,
-Dashboard sales over time chart,dashboard,should,yes,no,original sales tab
-Dashboard low-stock panel,dashboard,must,yes,no,original inventory tab and out-of-stock count
-Import Noon report files,import,must,yes,no,original: upload Noon files button
-Import Amazon report files,import,must,yes,no,original pulls via API; clone reads the report files
-Column mapping preview for imports,import,should,no,no,clone addition
-Products list with search by SKU or ASIN,products,must,yes,no,
-Product stat cards: total active with issues out of stock,products,must,yes,no,
-Product status and issue notes,products,should,yes,no,
-Create a product,products,must,yes,no,
-Edit product price quantity and details,products,must,yes,no,clone edits the local record; original pushes to the marketplace
-Listing per marketplace: ID URL price qty status fulfilment,products,must,yes,no,
-Delete a product,products,should,yes,no,
-Orders list filtered by marketplace status date fulfilment,orders,must,yes,no,
-Order detail,orders,should,yes,no,
-Inventory by SKU including FBA and FBN stock,inventory,must,yes,no,
-Out-of-stock count,inventory,must,yes,no,
-Low-stock thresholds with alerts and desktop notification,inventory,must,no,no,user chose this tool
-Live price check of own listings from the public product page,pricing,must,no,no,user request: read prices from page HTML
-Competitor price tracking with history,pricing,must,yes,no,original: Bakam
-Undercut and price change alerts,pricing,should,yes,no,original: Bakam analyses changes
-Buy Box and competing offers detail,pricing,could,yes,no,partial at best from page HTML
-Profit and fee calculator per marketplace,tools,must,yes,no,original: Ehsebly
-Editable fee profiles per marketplace and category,tools,should,no,no,clone addition: fees change and differ by category
-Save a calculation to a product,tools,could,no,no,
-AI listing writer in Arabic and English,ai,must,yes,no,original: Leo and Studio details step
-Character limit checks per marketplace,ai,should,no,no,clone addition
-Translate a listing between Arabic and English,ai,must,yes,no,original: Studio translate button
-Arabic and English interface with right-to-left layout,app,must,yes,no,
-Language switch,app,must,yes,no,
-API key stored encrypted on the computer,settings,must,no,no,clone addition (desktop)
-Backup and restore of local data,settings,should,no,no,clone addition (desktop)
-Sales log,reports,could,yes,no,
+First-run setup: country currency and marketplaces,onboarding,must,yes,yes,original: sign up then choose country; clone: local first run with no account
+Demo data to explore before importing,onboarding,should,no,yes,clone addition
+Dashboard summary: total sales orders average order value products,dashboard,must,yes,yes,
+Dashboard card per marketplace with order status counts,dashboard,must,yes,yes,shipped / pending / cancelled pills
+Dashboard date range filter,dashboard,must,yes,yes,
+Dashboard marketplace filter,dashboard,must,yes,yes,
+Dashboard sales over time chart,dashboard,should,yes,yes,original sales tab
+Dashboard low-stock panel,dashboard,must,yes,yes,original inventory tab and out-of-stock count
+Import Noon report files,import,must,yes,yes,"original: upload Noon files button; CSV/TSV/XLSX with automatic column matching; tested on files shaped like Noon exports, not a real export"
+Import Amazon report files,import,must,yes,yes,"original pulls via API; clone reads the report files; orders and listings/FBA reports; tested on files shaped like Amazon reports, not a real export"
+Column mapping preview for imports,import,should,no,yes,clone addition
+Products list with search by SKU or ASIN,products,must,yes,yes,
+Product stat cards: total active with issues out of stock,products,must,yes,yes,
+Product status and issue notes,products,should,yes,yes,
+Create a product,products,must,yes,yes,
+Edit product price quantity and details,products,must,yes,yes,clone edits the local record; original pushes to the marketplace
+Listing per marketplace: ID URL price qty status fulfilment,products,must,yes,yes,
+Delete a product,products,should,yes,yes,
+Orders list filtered by marketplace status date fulfilment,orders,must,yes,yes,
+Order detail,orders,should,yes,yes,
+Inventory by SKU including FBA and FBN stock,inventory,must,yes,yes,quantity and who-ships per store; FBA inventory report supported
+Out-of-stock count,inventory,must,yes,yes,
+Low-stock thresholds with alerts and desktop notification,inventory,must,no,yes,user chose this tool
+Live price check of own listings from the public product page,pricing,must,no,yes,"user request: read prices from page HTML; parsers tested on synthetic pages; Amazon and Noon refused the build server, so real-page checks happen on the user’s computer"
+Competitor price tracking with history,pricing,must,yes,yes,original: Bakam; same note as live price check
+Undercut and price change alerts,pricing,should,yes,yes,original: Bakam analyses changes
+Buy Box and competing offers detail,pricing,could,yes,partial,"partial at best from page HTML; reads the buy-box price only, not the list of competing offers"
+Profit and fee calculator per marketplace,tools,must,yes,yes,original: Ehsebly
+Editable fee profiles per marketplace and category,tools,should,no,yes,clone addition: fees change and differ by category
+Save a calculation to a product,tools,could,no,no,not built: the calculator fills from a product but does not store results
+AI listing writer in Arabic and English,ai,must,yes,yes,original: Leo and Studio details step
+Character limit checks per marketplace,ai,should,no,yes,clone addition
+Translate a listing between Arabic and English,ai,must,yes,yes,original: Studio translate button
+Arabic and English interface with right-to-left layout,app,must,yes,yes,
+Language switch,app,must,yes,yes,
+API key stored encrypted on the computer,settings,must,no,yes,clone addition (desktop)
+Backup and restore of local data,settings,should,no,yes,clone addition (desktop)
+Sales log,reports,could,yes,yes,the Orders screen is the sales log
 Trendyol Jumia Namshi and Kenz,integrations,could,yes,skip,user scoped v1 to Amazon and Noon
 Live API sync with Amazon SP-API and Noon,integrations,could,yes,skip,needs seller developer registration and approval; v1 uses report files and page price checks
 Publish listings directly to marketplaces,products,could,yes,skip,needs marketplace API approval

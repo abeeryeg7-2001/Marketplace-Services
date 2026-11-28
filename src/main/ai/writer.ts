@@ -1,9 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { Lang, ListingDraft, ListingFacts, Marketplace } from '@shared/types'
-import { LISTING_LIMITS } from '@shared/types'
+import { AI_MODELS as MODEL_LIST, LISTING_LIMITS } from '@shared/types'
 
 /** Models offered in Settings. Opus 5.5 is the default; the user chooses if they want a faster or cheaper one. */
-export const AI_MODELS = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'] as const
+export const AI_MODELS: string[] = MODEL_LIST.map((m) => m.id)
 export const DEFAULT_AI_MODEL = 'claude-opus-5-5'
 
 /** Server-side refusal fallback ("default" routing) is available on Opus 5.5 and Sonnet 5.5; Haiku 5.5 has none. */

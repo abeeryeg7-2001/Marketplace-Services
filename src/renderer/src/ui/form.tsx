@@ -2,8 +2,11 @@ import { cloneElement, forwardRef, isValidElement, useId, type InputHTMLAttribut
 import { Search, X } from 'lucide-react'
 import { cn, focusRing } from './core'
 
+/** Full width unless the caller gives a width. */
+const widthOf = (className?: string) => (/(^|\s)(w-|min-w-|flex-1)/.test(className ?? '') ? '' : 'w-full')
+
 const control =
-  'w-full rounded-md border bg-surface px-3 text-base text-text placeholder:text-muted/80 transition-colors duration-fast hover:border-text/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70'
+  'rounded-md border bg-surface px-3 text-base text-text placeholder:text-muted/80 transition-colors duration-fast hover:border-text/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70'
 
 /** Label + control + hint/error. Wires id, aria-describedby and aria-invalid onto the single child control. */
 export function Field({ label, hint, error, required, optionalLabel, children, className }: { label: string; hint?: ReactNode; error?: string | null; required?: boolean; optionalLabel?: string; children: ReactElement; className?: string }) {
@@ -33,17 +36,17 @@ export function Field({ label, hint, error, required, optionalLabel, children, c
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input({ className, ...rest }, ref) {
   const invalid = rest['aria-invalid']
-  return <input ref={ref} className={cn(control, 'h-10 read-only:bg-surface-2', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
+  return <input ref={ref} className={cn(control, widthOf(className), 'h-10 read-only:bg-surface-2', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
 })
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, rows = 4, ...rest }, ref) {
   const invalid = rest['aria-invalid']
-  return <textarea ref={ref} rows={rows} className={cn(control, 'py-2 leading-relaxed', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
+  return <textarea ref={ref} rows={rows} className={cn(control, widthOf(className), 'py-2 leading-relaxed', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
 })
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
   return (
-    <select ref={ref} className={cn(control, 'h-10 cursor-pointer pe-8', 'border-border-input', className)} {...rest}>
+    <select ref={ref} className={cn(control, widthOf(className), 'h-10 cursor-pointer pe-8', 'border-border-input', className)} {...rest}>
       {children}
     </select>
   )
@@ -95,7 +98,7 @@ export function SearchBar({ value, onChange, label, placeholder, clearLabel }: {
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(control, 'h-10 border-border-input ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden')}
+        className={cn(control, 'w-full h-10 border-border-input ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden')}
       />
       {value && (
         <button type="button" onClick={() => onChange('')} aria-label={clearLabel} className={cn('absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:text-text', focusRing)}>

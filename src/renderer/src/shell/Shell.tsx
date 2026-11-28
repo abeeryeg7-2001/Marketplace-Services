@@ -10,6 +10,7 @@ import { useApp } from '@/state'
 import { Button, Spinner, cn, focusRing } from '@/ui/core'
 import { Dialog } from '@/ui/overlay'
 import { Mark } from './Mark'
+import { ErrorBoundary } from './ErrorBoundary'
 
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
 const ProductsPage = lazy(() => import('@/pages/ProductsPage').then((m) => ({ default: m.ProductsPage })))
@@ -97,7 +98,9 @@ export function Shell() {
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto focus:outline-none">
         <div className="mx-auto max-w-content px-6 py-6">
           <Suspense fallback={<div className="py-20 text-center"><Spinner label={t('common.loading')} /></div>}>
-            <Routes path={route.path} />
+            <ErrorBoundary resetKey={route.path} title={t('common.unknownError', { detail: '' })} retry={t('common.retry')}>
+              <Routes path={route.path} />
+            </ErrorBoundary>
           </Suspense>
         </div>
       </main>

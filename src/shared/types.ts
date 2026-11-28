@@ -394,3 +394,10 @@ export const LISTING_LIMITS: Record<Marketplace, { title: number; bullet: number
   amazon: { title: 200, bullet: 255, bullets: 5, description: 2000, keywordsBytes: 249 },
   noon: { title: 150, bullet: 250, bullets: 5, description: 2000, keywordsBytes: 250 }
 }
+
+/** Models offered for the listing writer. Opus 5.5 is the default; the user chooses if they want faster or cheaper. */
+export const AI_MODELS = [
+  { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+  { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5' },
+  { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5' }
+] as const

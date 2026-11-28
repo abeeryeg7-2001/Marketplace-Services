@@ -24,7 +24,7 @@ function useRovingKeys<T extends string>(values: T[], current: T, onChange: (v: 
 export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }: { tabs: Array<{ value: T; label: string; icon?: ReactNode }>; value: T; onChange: (v: T) => void; label: string; idBase: string }) {
   const { refs, onKeyDown } = useRovingKeys(tabs.map((t) => t.value), value, onChange)
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-border" onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border" onKeyDown={onKeyDown}>
       {tabs.map((t, i) => {
         const active = t.value === value
         return (
