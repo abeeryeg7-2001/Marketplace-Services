@@ -34,6 +34,8 @@ function createWindow(db: Db): BrowserWindow {
     title: settings.lang === 'ar' ? 'مرصد' : 'Marsad',
     backgroundColor: settings.theme === 'dark' ? '#111413' : '#f5f4ef',
     autoHideMenuBar: true,
+    // Window and taskbar icon (also covers builds where the .exe itself could not be stamped)
+    icon: app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(__dirname, '../../build/icon.png'),
     webPreferences: { preload: join(__dirname, '../preload/index.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   })
   w.once('ready-to-show', () => w.show())
