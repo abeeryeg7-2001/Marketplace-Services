@@ -32,10 +32,10 @@ export const en = {
     sales: 'Sales', orders: 'Orders', aov: 'Average order', products: 'Active products', units: 'Units sold',
     vsPrevious: '{change} vs previous period', noPrevious: 'No earlier data to compare',
     mixedCurrency: 'Totals mix currencies, so sales are shown per store.',
-    storeFilter: 'Stores', allStores: 'All stores',
-    storeCard: { orders: 'Orders', sales: 'Sales', aov: 'Avg order', products: 'Active products', off: 'This store is turned off in Settings.' },
-    ordersChartTitle: 'Orders by day', ordersChartCaption: 'Daily orders per store', otherStores: 'Other stores',
-    chartTitle: 'Sales by day', chartEmpty: 'No sales in this period.', chartCaption: 'Daily sales per store',
+    storeFilter: 'Stores', allStores: 'All stores', totals: 'Totals',
+    storeCard: { orders: 'Orders', sales: 'Sales', aov: 'Avg order', products: 'Active products', statuses: 'Orders by status', off: 'This store is turned off in Settings.' },
+    ordersChartTitle: 'Orders per store', ordersChartCaption: 'Orders per store in each period', otherStores: 'Other stores',
+    chartTitle: 'Sales per store', chartEmpty: 'No sales in this period.', chartCaption: 'Sales per store in each period',
     lowStock: 'Running low', lowStockEmpty: 'Nothing is running low.', lowStockLine: '{qty} left · alert at {threshold}',
     topProducts: 'Best sellers', topEmpty: 'No sales yet in this period.', unitsSold: '{n} sold',
     emptyTitle: 'No orders yet', emptyBody: 'Import an orders report from Amazon or Noon to fill your dashboard.',
@@ -181,7 +181,10 @@ export const en = {
     language: 'Language', stores: 'Your stores', demo: 'Start with demo data', demoHint: 'Sample products and 60 days of orders, so every screen has something to show.',
     start: 'Get started', needStore: 'Choose at least one store.'
   },
-  chart: { legend: 'Legend', date: 'Date', total: 'Total' }
+  chart: {
+    legend: 'Legend', date: 'Date', total: 'Total', period: 'Period',
+    perDay: 'One column per day', perTwoDays: 'One column per 2 days', perFewDays: 'One column per {n} days', perManyDays: 'One column per {n} days'
+  }
 }
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> }

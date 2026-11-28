@@ -1,19 +1,20 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, Boxes, ChartLine, Package, RefreshCw, ShoppingBag, Upload, Wallet } from 'lucide-react'
+import { ChartLine, RefreshCw, Upload } from 'lucide-react'
 import type { OrderStatus } from '@shared/types'
-import { formatMoney, formatNumber, formatPercent } from '@shared/money'
-import { formatShortDay } from '@shared/dates'
+import { formatCompact, formatMoney, formatNumber, formatPercent } from '@shared/money'
+import { formatDayRange } from '@shared/dates'
 import { useI18n } from '@/i18n'
 import { api, useLoad } from '@/lib/api'
 import { navigate } from '@/lib/router'
 import { useApp, useStores } from '@/state'
-import { Banner, Button, Card, CardTitle, EmptyState, IconButton, Kpi, MarketDot, PageHeader, StatTile, StatusPill } from '@/ui/core'
+import { Banner, Button, Card, CardTitle, EmptyState, IconButton, Kpi, MarketDot, PageHeader, StatTile, cn, focusRing, type PillTone } from '@/ui/core'
 import { FilterChips } from '@/ui/nav'
-import { LineChartCard, type Series } from '@/ui/chart'
+import { ColumnChartCard, type Series } from '@/ui/chart'
 import { useToast } from '@/ui/overlay'
 import { ORDER_TONE, RangePicker, storeSlot, useRange } from './common'
 
-const PILLS: OrderStatus[] = ['shipped', 'delivered', 'pending', 'cancelled', 'returned']
+const STATUSES: OrderStatus[] = ['shipped', 'delivered', 'pending', 'cancelled', 'returned']
+const STATUS_CAP: Record<PillTone, string> = { success: 'border-t-success', warning: 'border-t-highlight', danger: 'border-t-danger', neutral: 'border-t-line', accent: 'border-t-accent' }
 
 export function DashboardPage() {
   const { t, lang } = useI18n()
@@ -81,73 +82,90 @@ export function DashboardPage() {
       ) : (
         <div className="space-y-6">
           {mixed && <Banner tone="info">{t('dashboard.mixedCurrency')}</Banner>}
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-            <StatTile loading={sum.loading} label={t('dashboard.sales')} tone="accent" icon={<Wallet className="h-4 w-4" />}
+          <section aria-label={t('dashboard.totals')} className="grid grid-cols-2 gap-3.5 xl:grid-cols-4">
+            <StatTile loading={sum.loading} label={t('dashboard.sales')} tone="saffron"
               value={s ? (mixed ? '—' : money(s.totals.salesMinor)) : '…'}
               hint={s && !mixed ? (change(s.totals.salesMinor, s.previous.salesMinor) === null ? t('dashboard.noPrevious') : t('dashboard.vsPrevious', { change: signed(change(s.totals.salesMinor, s.previous.salesMinor)) })) : undefined} />
-            <StatTile loading={sum.loading} label={t('dashboard.orders')} tone="success" icon={<ShoppingBag className="h-4 w-4" />}
+            <StatTile loading={sum.loading} label={t('dashboard.orders')} tone="clay"
               value={s ? formatNumber(s.totals.orders, lang) : '…'}
               hint={s ? (change(s.totals.orders, s.previous.orders) === null ? t('dashboard.noPrevious') : t('dashboard.vsPrevious', { change: signed(change(s.totals.orders, s.previous.orders)) })) : undefined} />
-            <StatTile loading={sum.loading} label={t('dashboard.aov')} tone="neutral" icon={<Boxes className="h-4 w-4" />} value={s ? (mixed ? '—' : money(s.totals.aovMinor)) : '…'} hint={s ? `${formatNumber(s.totals.units, lang)} · ${t('dashboard.units')}` : undefined} />
-            <StatTile loading={sum.loading} label={t('dashboard.products')} tone="neutral" icon={<Package className="h-4 w-4" />} value={s ? formatNumber(s.totals.products, lang) : '…'} />
-          </div>
+            <StatTile loading={sum.loading} label={t('dashboard.aov')} tone="green" value={s ? (mixed ? '—' : money(s.totals.aovMinor)) : '…'} hint={s ? `${formatNumber(s.totals.units, lang)} · ${t('dashboard.units')}` : undefined} />
+            <StatTile loading={sum.loading} label={t('dashboard.products')} tone="sand" value={s ? formatNumber(s.totals.products, lang) : '…'} />
+          </section>
 
           {s && s.stores.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2 2xl:grid-cols-3">
               {s.stores.map((st) => {
                 const store = byId(st.storeId)
+                const kpis: Array<[string, string]> = [
+                  [t('dashboard.storeCard.orders'), formatNumber(st.orders, lang)],
+                  [t('dashboard.storeCard.sales'), money(st.salesMinor, st.currency)],
+                  [t('dashboard.storeCard.aov'), money(st.aovMinor, st.currency)],
+                  [t('dashboard.storeCard.products'), formatNumber(st.activeProducts, lang)]
+                ]
                 return (
-                  <Card key={st.storeId} as="article" aria-labelledby={`store-${st.storeId}`}>
-                    <div className="mb-4 flex items-center gap-2">
+                  <article key={st.storeId} aria-labelledby={`store-${st.storeId}`} className="border border-border bg-surface">
+                    <div className="flex items-center gap-2.5 border-b border-border bg-surface-2 px-4 py-2.5">
                       {store && <MarketDot marketplace={store.marketplace} />}
-                      <h2 id={`store-${st.storeId}`} className="text-md font-semibold">{label(st.storeId)}</h2>
-                      <span className="ms-auto text-xs text-muted">{st.currency}</span>
+                      <h2 id={`store-${st.storeId}`} className="text-lg">{label(st.storeId)}</h2>
+                      <span className="ms-auto text-xs font-semibold text-muted">{st.currency}</span>
                     </div>
-                    <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-                      <Kpi label={t('dashboard.storeCard.orders')} value={formatNumber(st.orders, lang)} />
-                      <Kpi label={t('dashboard.storeCard.sales')} value={money(st.salesMinor, st.currency)} />
-                      <Kpi label={t('dashboard.storeCard.aov')} value={money(st.aovMinor, st.currency)} />
-                      <Kpi label={t('dashboard.storeCard.products')} value={formatNumber(st.activeProducts, lang)} />
-                    </dl>
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border pt-3">
-                      {PILLS.filter((k) => k === 'shipped' || k === 'pending' || k === 'cancelled' || st.status[k] > 0).map((k) => (
-                        <StatusPill key={k} tone={ORDER_TONE[k]}>{t(`orderStatus.${k}`)}: {formatNumber(st.status[k], lang)}</StatusPill>
+                    <dl className="grid grid-cols-2">
+                      {kpis.map(([k, v], i) => (
+                        <Kpi key={k} label={k} value={v} className={cn('border-b border-border px-4 py-2.5', i % 2 === 1 && 'border-s')} />
                       ))}
-                    </div>
-                  </Card>
+                    </dl>
+                    {/* every status, each under a coloured cap; the word carries the meaning, the colour groups it */}
+                    <ul aria-label={t('dashboard.storeCard.statuses')} className="grid grid-cols-5">
+                      {STATUSES.map((k, i) => (
+                        <li key={k} className={cn('border-t-6 px-1.5 pb-2.5 pt-2 text-center', STATUS_CAP[ORDER_TONE[k]], i > 0 && 'border-s border-s-border')}>
+                          <span className="block text-lg font-extrabold" dir="ltr">{formatNumber(st.status[k], lang)}</span>
+                          <span className="block text-xs">{t(`orderStatus.${k}`)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
                 )
               })}
             </div>
           )}
 
-          <LineChartCard
+          <ColumnChartCard
             title={mixed ? t('dashboard.ordersChartTitle') : t('dashboard.chartTitle')}
             caption={mixed ? t('dashboard.ordersChartCaption') : t('dashboard.chartCaption')}
             xKey="date"
             data={s?.daily ?? []}
             series={series}
-            formatX={(x) => formatShortDay(x, lang)}
             formatValue={(v) => (mixed ? formatNumber(v, lang) : money(v))}
+            formatCompact={(v) => formatCompact(mixed ? v : v / 100, lang)}
+            formatCap={(v) => formatCompact(mixed ? v : v / 100, lang, { short: true })}
+            valueScale={mixed ? 1 : 100}
+            formatRange={(from, to) => formatDayRange(from, to, lang)}
+            subtitleFor={(n) => {
+              const per = n === 1 ? t('chart.perDay') : n === 2 ? t('chart.perTwoDays') : n <= 10 ? t('chart.perFewDays', { n }) : t('chart.perManyDays', { n })
+              return mixed ? per : `${per} · ${cur}`
+            }}
             emptyText={t('dashboard.chartEmpty')}
-            labels={{ chart: t('common.chart'), table: t('common.table'), legend: t('chart.legend'), date: t('chart.date') }}
+            labels={{ chart: t('common.chart'), table: t('common.table'), legend: t('chart.legend'), date: t('chart.date'), period: t('chart.period') }}
           />
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
             <Card>
-              <CardTitle action={<Button size="sm" variant="ghost" onClick={() => navigate('/products?stock=low')}>{t('common.view')}</Button>}>{t('dashboard.lowStock')}</CardTitle>
+              <CardTitle tone="slab" action={<Button size="sm" onClick={() => navigate('/products?stock=low')}>{t('common.view')}</Button>}>{t('dashboard.lowStock')}</CardTitle>
               {s && s.lowStock.length === 0 ? (
                 <p className="py-6 text-center text-muted">{t('dashboard.lowStockEmpty')}</p>
               ) : (
-                <ul className="divide-y divide-border">
+                <ul className="-mx-5 -mb-5 -mt-4">
                   {s?.lowStock.map((l) => (
-                    <li key={`${l.productId}-${l.storeId}`}>
-                      <a href={`#/products/${l.productId}`} className="flex items-center gap-3 py-2.5 hover:text-accent">
-                        <AlertTriangle className={l.quantity === 0 ? 'h-4 w-4 shrink-0 text-danger' : 'h-4 w-4 shrink-0 text-warning'} aria-hidden />
+                    <li key={`${l.productId}-${l.storeId}`} className="border-b border-border last:border-b-0 even:bg-surface-2">
+                      <a href={`#/products/${l.productId}`} className={cn('flex items-center gap-3 px-5 py-2.5 hover:bg-bg', focusRing)}>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-medium" dir="auto">{l.name}</span>
+                          <span className="block truncate font-semibold" dir="auto">{l.name}</span>
                           <span className="block text-xs text-muted">{label(l.storeId)} · <span dir="ltr">{l.sku}</span></span>
                         </span>
-                        {l.quantity === 0 ? <StatusPill tone="danger">{t('products.stats.out')}</StatusPill> : <span className="text-sm text-muted">{t('dashboard.lowStockLine', { qty: l.quantity, threshold: l.threshold })}</span>}
+                        <span className={cn('shrink-0 border border-border px-2.5 py-0.5 text-sm font-extrabold', l.quantity === 0 ? 'bg-danger text-on-danger' : 'bg-highlight text-on-highlight')}>
+                          {l.quantity === 0 ? t('products.stats.out') : t('dashboard.lowStockLine', { qty: l.quantity, threshold: l.threshold })}
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -159,13 +177,13 @@ export function DashboardPage() {
               {s && s.topProducts.length === 0 ? (
                 <p className="py-6 text-center text-muted">{t('dashboard.topEmpty')}</p>
               ) : (
-                <ol className="divide-y divide-border">
+                <ol className="-mx-5 -mb-5 -mt-4">
                   {s?.topProducts.map((p, i) => (
-                    <li key={`${p.productId}-${i}`} className="flex items-center gap-3 py-2.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-bold text-muted">{i + 1}</span>
-                      {p.productId ? <a href={`#/products/${p.productId}`} className="min-w-0 flex-1 truncate font-medium hover:text-accent" dir="auto">{p.title}</a> : <span className="min-w-0 flex-1 truncate font-medium" dir="auto">{p.title}</span>}
+                    <li key={`${p.productId}-${i}`} className="flex items-center gap-3 border-b border-border px-5 py-2.5 last:border-b-0">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-primary text-sm font-extrabold text-on-primary" aria-hidden>{i + 1}</span>
+                      {p.productId ? <a href={`#/products/${p.productId}`} className="min-w-0 flex-1 truncate font-semibold hover:underline" dir="auto">{p.title}</a> : <span className="min-w-0 flex-1 truncate font-semibold" dir="auto">{p.title}</span>}
                       <span className="text-sm text-muted">{t('dashboard.unitsSold', { n: formatNumber(p.units, lang) })}</span>
-                      <span className="w-28 text-end text-sm font-semibold" dir="ltr">{money(p.salesMinor, p.currency)}</span>
+                      <span className="w-32 text-end font-extrabold" dir="ltr">{money(p.salesMinor, p.currency)}</span>
                     </li>
                   ))}
                 </ol>

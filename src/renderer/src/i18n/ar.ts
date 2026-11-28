@@ -34,10 +34,10 @@ export const ar: Dict = {
     sales: 'المبيعات', orders: 'الطلبات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', units: 'الوحدات المباعة',
     vsPrevious: '{change} مقارنة بالفترة السابقة', noPrevious: 'لا توجد بيانات سابقة للمقارنة',
     mixedCurrency: 'الإجماليات تجمع أكثر من عملة، لذلك تظهر المبيعات لكل متجر على حدة.',
-    storeFilter: 'المتاجر', allStores: 'كل المتاجر',
-    storeCard: { orders: 'الطلبات', sales: 'المبيعات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', off: 'هذا المتجر متوقف من الإعدادات.' },
-    ordersChartTitle: 'الطلبات اليومية', ordersChartCaption: 'الطلبات اليومية لكل متجر', otherStores: 'متاجر أخرى',
-    chartTitle: 'المبيعات اليومية', chartEmpty: 'لا توجد مبيعات في هذه الفترة.', chartCaption: 'المبيعات اليومية لكل متجر',
+    storeFilter: 'المتاجر', allStores: 'كل المتاجر', totals: 'الإجماليات',
+    storeCard: { orders: 'الطلبات', sales: 'المبيعات', aov: 'متوسط الطلب', products: 'المنتجات النشطة', statuses: 'الطلبات حسب الحالة', off: 'هذا المتجر متوقف من الإعدادات.' },
+    ordersChartTitle: 'الطلبات لكل متجر', ordersChartCaption: 'طلبات كل متجر في كل فترة', otherStores: 'متاجر أخرى',
+    chartTitle: 'المبيعات لكل متجر', chartEmpty: 'لا توجد مبيعات في هذه الفترة.', chartCaption: 'مبيعات كل متجر في كل فترة',
     lowStock: 'مخزون منخفض', lowStockEmpty: 'لا يوجد منتج مخزونه منخفض.', lowStockLine: 'متبقٍ {qty} · التنبيه عند {threshold}',
     topProducts: 'الأكثر مبيعًا', topEmpty: 'لا توجد مبيعات في هذه الفترة بعد.', unitsSold: 'بيع {n}',
     emptyTitle: 'لا توجد طلبات بعد', emptyBody: 'استورد تقرير الطلبات من أمازون أو نون لتظهر بياناتك هنا.',
@@ -183,5 +183,8 @@ export const ar: Dict = {
     language: 'اللغة', stores: 'متاجرك', demo: 'ابدأ ببيانات تجريبية', demoHint: 'منتجات تجريبية وطلبات 60 يومًا، ليظهر في كل شاشة ما يمكن استكشافه.',
     start: 'ابدأ', needStore: 'اختر متجرًا واحدًا على الأقل.'
   },
-  chart: { legend: 'مفتاح الرسم', date: 'التاريخ', total: 'الإجمالي' }
+  chart: {
+    legend: 'مفتاح الرسم', date: 'التاريخ', total: 'الإجمالي', period: 'الفترة',
+    perDay: 'عمود لكل يوم', perTwoDays: 'عمود لكل يومين', perFewDays: 'عمود لكل {n} أيام', perManyDays: 'عمود لكل {n} يومًا'
+  }
 }

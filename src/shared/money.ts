@@ -24,6 +24,12 @@ export function formatNumber(n: number | null | undefined, lang: Lang, maxFracti
   return new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: maxFraction }).format(n)
 }
 
+/** Short figures for chart axes (18.5K / 18.5 ألف); `short` keeps two significant digits for labels on columns (19K). */
+export function formatCompact(n: number | null | undefined, lang: Lang, opts: { short?: boolean } = {}): string {
+  if (n === null || n === undefined || Number.isNaN(n)) return '—'
+  return new Intl.NumberFormat(LOCALE[lang], opts.short ? { notation: 'compact', maximumSignificantDigits: 2 } : { notation: 'compact', maximumFractionDigits: 1 }).format(n)
+}
+
 export function formatPercent(fraction: number | null | undefined, lang: Lang, digits = 1): string {
   if (fraction === null || fraction === undefined || !Number.isFinite(fraction)) return '—'
   return new Intl.NumberFormat(LOCALE[lang], { style: 'percent', maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(fraction)

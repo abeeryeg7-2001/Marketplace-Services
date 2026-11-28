@@ -34,26 +34,40 @@ Screening only, not legal clearance. Only needed if the app is ever sold or publ
 | App Store and Play | to run | to run | to run | to run |
 | handles | to run | to run | to run | to run |
 
-## Palette
+## Palette: Zellige
 
-Unchanged from replica-design, already a different family from the original:
+Chosen 2026-11-28 from four directions (Daftar, Qubba, Zellige, Tab'a) shown side by side on the real dashboard.
+Glazed tile colours on an unglazed clay ground; nothing like the original's icy blue, navy and purple.
 
 | role | original (measured) | Marsad light | Marsad dark |
 | --- | --- | --- | --- |
-| page background | icy blue `#edf2fe` | warm sand `#f5f4ef` | `#111413` |
-| primary (active nav, main button) | navy `#001866` | deep green ink `#12302c` | `#dcefe9` |
-| accent (selected, links, focus) | bright blue `#2563eb` / `#0141ff` | teal `#0d7362` | `#3fbfa6` |
-| AI actions | purple | accent teal (no separate AI colour) | |
+| page background | icy blue `#edf2fe` | unglazed sand `#f6f1e4` | night clay `#131813` |
+| edges and text (ink) | — | `#1a1714` | `#d9cfb6` edges, `#f3ecdc` text |
+| primary (selected chip, main button) | navy `#001866` | ink `#1a1714` | cream `#f3ecdc` |
+| sidebar slab | white | deep green `#1d563b` | `#0f2a1d` |
+| highlight (active nav, current step, low stock) | — | saffron `#e0a12a` | `#e8b04a` |
+| clay (orders tile, out of stock, danger) | red | terracotta `#a8401f` | `#f08a6b` |
+| accent (focus, links, on-state) | bright blue `#2563eb` / `#0141ff` | green `#1d563b` | mint `#6cc79a` |
+| AI actions | purple | no separate AI colour | |
 
-Contrast: `contrast.py` 26 pairs per theme, 0 AA failures. The original's colours are in `brand.json`; the sweep is clean.
+Type: Kufam (headings, 800) and Alexandria (text, 400 to 800), both OFL, bundled with the app (no web fonts at run time).
+
+Contrast: `contrast.py` 29 pairs per theme, 0 AA failures. Ink text on saffron is the one pairing not allowed in dark
+mode, so saffron always carries `on-highlight`. Chart series are checked with the dataviz validator in both themes.
+The original's colours are in `brand.json`; the sweep is clean.
 
 ## Logo brief
 
-- Idea: an observatory dome with its shutter open, and a small rising line inside: watching, calmly.
-- Mark type: symbol plus wordmark ("Marsad" / "مرصد" set in IBM Plex Sans Arabic Bold).
-- Must read at 16 px (favicon, taskbar) and as a 1024 px app icon; the in-app version is `src/renderer/src/shell/Mark.tsx`.
-- Deliverables: SVG, 1024x1024 app icon with no transparency, Windows `.ico` sizes 16-256, macOS `.icns`, social 1200x630.
-- Must not resemble the original's mark: theirs is a navy geometric knot; Marsad uses no knot or interlocking forms, no navy, no blue, no purple.
+- Idea: the khatam, Zellige's eight-point star (two squares, one turned 45 degrees), with a round opening at its
+  centre: the aperture of an observatory dome. Ornament and meaning in one shape.
+- Mark type: symbol plus wordmark ("Marsad" / "مرصد" set in Kufam ExtraBold).
+- In the app: saffron star, opening in the sidebar's green (`src/renderer/src/shell/Mark.tsx`). App icon: the same star
+  with a 2px ink edge on a green tile framed by a thin saffron line (`build/icon.png`, 1024 px, no transparency).
+- Must read at 16 px (favicon, taskbar): the star's eight points and the opening survive at that size; the frame may drop.
+- Deliverables still to make: Windows `.ico` sizes 16-256, macOS `.icns`, social 1200x630 (electron-builder derives the
+  first two from `build/icon.png`).
+- Must not resemble the original's mark: theirs is a navy geometric knot; Marsad uses no knot or interlocking line work,
+  no navy, no blue, no purple.
 
 ## Voice
 

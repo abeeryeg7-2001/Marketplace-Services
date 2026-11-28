@@ -24,7 +24,7 @@ function useRovingKeys<T extends string>(values: T[], current: T, onChange: (v: 
 export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }: { tabs: Array<{ value: T; label: string; icon?: ReactNode }>; value: T; onChange: (v: T) => void; label: string; idBase: string }) {
   const { refs, onKeyDown } = useRovingKeys(tabs.map((t) => t.value), value, onChange)
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border" onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label={label} className="flex gap-1.5 overflow-x-auto overflow-y-hidden border-b border-border" onKeyDown={onKeyDown}>
       {tabs.map((t, i) => {
         const active = t.value === value
         return (
@@ -40,9 +40,10 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, idBase }:
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.value)}
             className={cn(
-              '-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-base font-medium transition-colors duration-fast',
+              // tabs are tiles standing on the rule; the selected one is filled and wears a saffron cap
+              '-mb-[2px] inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap border border-b-0 px-4 text-base transition-colors duration-fast',
               focusRing,
-              active ? 'border-accent text-text' : 'border-transparent text-muted hover:text-text'
+              active ? 'border-border border-t-6 border-t-highlight bg-surface font-semibold text-text' : 'border-transparent text-muted hover:border-border hover:text-text'
             )}
           >
             {t.icon}
@@ -79,9 +80,9 @@ export function FilterChips<T extends string>({ options, value, onChange, label 
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              'inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-fast',
+              'inline-flex min-h-[44px] items-center gap-2 border border-border px-4 text-base transition-colors duration-fast',
               focusRing,
-              selected ? 'border-accent bg-accent-soft text-accent' : 'border-border bg-surface text-text hover:bg-surface-2'
+              selected ? 'bg-primary font-semibold text-on-primary' : 'bg-surface text-text hover:bg-surface-2'
             )}
           >
             {o.dot}

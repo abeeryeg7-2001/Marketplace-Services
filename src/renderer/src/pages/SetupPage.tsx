@@ -39,7 +39,7 @@ export function SetupPage({ onDone }: { onDone: () => Promise<void> }) {
         <div className="mb-6 flex items-center gap-3">
           <Mark className="h-11 w-11" />
           <div>
-            <h1 className="text-xl font-bold">{t('setup.title', { app: t('app.name') })}</h1>
+            <h1 className="text-xl">{t('setup.title', { app: t('app.name') })}</h1>
             <p className="text-base text-muted">{t('app.tagline')}</p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export function SetupPage({ onDone }: { onDone: () => Promise<void> }) {
                 const k = `${m}:${c}`
                 const on = picked.has(k)
                 return (
-                  <label key={k} className={cn('flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 transition-colors', on ? 'border-accent bg-accent-soft' : 'border-border hover:bg-surface-2')}>
+                  <label key={k} className={cn('flex cursor-pointer items-center gap-3 border px-3 py-2.5 transition-colors', on ? 'border-accent bg-accent-soft' : 'border-border hover:bg-surface-2')}>
                     <input type="checkbox" checked={on} onChange={(e) => toggle(k, e.target.checked)} className="h-4 w-4 accent-[rgb(var(--c-accent))]" />
                     <MarketDot marketplace={m} />
                     <span className="text-base font-medium">{storeName(m, c)}</span>

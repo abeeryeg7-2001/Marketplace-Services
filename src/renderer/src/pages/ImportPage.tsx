@@ -64,8 +64,8 @@ export function ImportPage() {
       <PageHeader title={t('import.title')} subtitle={t('import.subtitle')} />
       <ol className="mb-5 flex flex-wrap gap-2" aria-label={t('import.title')}>
         {[t('import.step1'), t('import.step2'), t('import.step3')].map((s, i) => (
-          <li key={s} aria-current={step === i + 1 ? 'step' : undefined} className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm', step === i + 1 ? 'border-accent bg-accent-soft font-semibold text-accent' : step > i + 1 ? 'border-border text-text' : 'border-border text-muted')}>
-            <span className={cn('flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold', step > i + 1 ? 'bg-success text-white' : step === i + 1 ? 'bg-accent text-on-accent' : 'bg-surface-2')}>{step > i + 1 ? '✓' : i + 1}</span>
+          <li key={s} aria-current={step === i + 1 ? 'step' : undefined} className={cn('flex min-h-[44px] items-center gap-2.5 border border-border px-3 text-base', step === i + 1 ? 'bg-highlight font-semibold text-on-highlight' : step > i + 1 ? 'bg-surface text-text' : 'bg-surface text-muted')}>
+            <span className={cn('flex h-6 w-6 items-center justify-center text-xs font-extrabold', step > i + 1 ? 'bg-slab text-on-slab' : step === i + 1 ? 'bg-on-highlight text-highlight' : 'border border-line')}>{step > i + 1 ? '✓' : i + 1}</span>
             {s}
           </li>
         ))}
@@ -100,7 +100,7 @@ export function ImportPage() {
             <FileSpreadsheet className="h-5 w-5 text-accent" aria-hidden />
             <p className="font-semibold" dir="auto">{preview.fileName}</p>
             <span className="text-sm text-muted">{t('import.rows', { n: formatNumber(preview.rowCount, lang) })} · {label(storeId)} · {t(`import.kinds.${kind}`)}</span>
-            {preview.detected && <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">{t('import.detected', { name: preview.detected })}</span>}
+            {preview.detected && <span className="border border-current bg-success-soft px-2 py-0.5 text-xs font-bold text-success">{t('import.detected', { name: preview.detected })}</span>}
           </div>
           <h2 className="mb-2 text-md font-semibold">{t('import.mapping')}</h2>
           <div className="overflow-x-auto">
@@ -151,7 +151,7 @@ export function ImportPage() {
             </div>
           </div>
           {result.errors.length > 0 && (
-            <details className="mt-4 rounded-md border border-border p-3">
+            <details className="mt-4 border border-border p-3">
               <summary className="cursor-pointer text-sm font-semibold">{t('import.errorsTitle')} ({formatNumber(result.skipped, lang)})</summary>
               <ul className="mt-2 max-h-48 space-y-1 overflow-y-auto text-sm text-muted">
                 {result.errors.map((e) => <li key={`${e.row}-${e.message}`}>{t('import.rowError', { row: e.row, message: e.message })}</li>)}

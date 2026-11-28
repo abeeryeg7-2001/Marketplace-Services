@@ -15,10 +15,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode; title: strin
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <div role="alert" className="rounded-lg border border-danger/30 bg-danger-soft p-6">
+      <div role="alert" className="border border-border border-s-6 border-s-danger bg-danger-soft p-6">
         <p className="font-semibold text-text">{this.props.title}</p>
         <p className="mt-1 text-sm text-muted" dir="ltr">{this.state.error.message}</p>
-        <button type="button" className="mt-3 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-semibold" onClick={() => this.setState({ error: null })}>{this.props.retry}</button>
+        <button type="button" className="mt-3 h-11 border border-border bg-surface px-4 text-sm font-semibold hover:bg-surface-2" onClick={() => this.setState({ error: null })}>{this.props.retry}</button>
       </div>
     )
   }

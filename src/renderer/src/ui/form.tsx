@@ -6,7 +6,7 @@ import { cn, focusRing } from './core'
 const widthOf = (className?: string) => (/(^|\s)(w-|min-w-|flex-1)/.test(className ?? '') ? '' : 'w-full')
 
 const control =
-  'rounded-md border bg-surface px-3 text-base text-text placeholder:text-muted/80 transition-colors duration-fast hover:border-text/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70'
+  'border bg-surface px-3 text-base text-text placeholder:text-muted transition-colors duration-fast hover:bg-bg focus:outline-none focus-visible:outline-none focus:border-accent focus:shadow-[inset_0_0_0_1px_rgb(var(--c-accent))] disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70'
 
 /** Label + control + hint/error. Wires id, aria-describedby and aria-invalid onto the single child control. */
 export function Field({ label, hint, error, required, optionalLabel, children, className }: { label: string; hint?: ReactNode; error?: string | null; required?: boolean; optionalLabel?: string; children: ReactElement; className?: string }) {
@@ -36,7 +36,7 @@ export function Field({ label, hint, error, required, optionalLabel, children, c
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input({ className, ...rest }, ref) {
   const invalid = rest['aria-invalid']
-  return <input ref={ref} className={cn(control, widthOf(className), 'h-10 read-only:bg-surface-2', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
+  return <input ref={ref} className={cn(control, widthOf(className), 'h-11 read-only:bg-surface-2', invalid ? 'border-danger' : 'border-border-input', className)} {...rest} />
 })
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, rows = 4, ...rest }, ref) {
@@ -46,7 +46,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
   return (
-    <select ref={ref} className={cn(control, widthOf(className), 'h-10 cursor-pointer pe-8', 'border-border-input', className)} {...rest}>
+    <select ref={ref} className={cn(control, widthOf(className), 'h-11 cursor-pointer pe-8', 'border-border-input', className)} {...rest}>
       {children}
     </select>
   )
@@ -67,9 +67,10 @@ export function Toggle({ checked, onChange, label, hint, disabled }: { checked: 
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cn('relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-fast disabled:opacity-50', focusRing, checked ? 'border-accent bg-accent' : 'border-border-input bg-surface-2')}
+        className={cn('relative inline-flex h-7 w-12 shrink-0 items-center border border-border transition-colors duration-fast disabled:opacity-50', focusRing, checked ? 'bg-accent' : 'bg-surface-2')}
       >
-        <span className={cn('inline-block h-4 w-4 rounded-full bg-white shadow-card transition-transform duration-fast', checked ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-1 rtl:-translate-x-1')} />
+        {/* a square knob; it carries the ink edge so it stays visible on both tracks */}
+        <span className={cn('inline-block h-4 w-4 border-2 border-border transition-transform duration-fast', checked ? 'translate-x-6 bg-on-accent rtl:-translate-x-6' : 'translate-x-1 bg-surface rtl:-translate-x-1')} />
       </button>
     </div>
   )
@@ -79,7 +80,7 @@ export function Checkbox({ checked, onChange, label, hint }: { checked: boolean;
   const id = useId()
   return (
     <div className="flex items-start gap-3">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className={cn('mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[rgb(var(--c-accent))]', focusRing)} />
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className={cn('mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[rgb(var(--c-accent))]', focusRing)} />
       <div>
         <label htmlFor={id} className="cursor-pointer text-base text-text">{label}</label>
         {hint && <p className="text-xs text-muted">{hint}</p>}
@@ -98,10 +99,10 @@ export function SearchBar({ value, onChange, label, placeholder, clearLabel }: {
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(control, 'w-full h-10 border-border-input ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden')}
+        className={cn(control, 'w-full h-11 border-border-input ps-9 pe-9 [&::-webkit-search-cancel-button]:hidden')}
       />
       {value && (
-        <button type="button" onClick={() => onChange('')} aria-label={clearLabel} className={cn('absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:text-text', focusRing)}>
+        <button type="button" onClick={() => onChange('')} aria-label={clearLabel} className={cn('absolute end-2 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-text', focusRing)}>
           <X className="h-4 w-4" aria-hidden />
         </button>
       )}

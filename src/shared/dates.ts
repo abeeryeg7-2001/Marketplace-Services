@@ -76,6 +76,13 @@ export function formatShortDay(iso: string, lang: Lang): string {
   return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short' }).format(d)
 }
 
+/** "30 Oct – 3 Nov", "5–10 Nov"; one day prints as a single date. */
+export function formatDayRange(fromIso: string, toIso: string, lang: Lang): string {
+  if (fromIso === toIso) return formatShortDay(fromIso, lang)
+  const f = new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short' })
+  return f.formatRange(new Date(fromIso + 'T00:00:00'), new Date(toIso + 'T00:00:00'))
+}
+
 export function timeAgo(iso: string | null | undefined, lang: Lang, now = Date.now()): string {
   if (!iso) return '—'
   const diff = (new Date(iso).getTime() - now) / 1000

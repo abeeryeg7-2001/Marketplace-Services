@@ -29,16 +29,16 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', cl
         if (e.target === ref.current) onClose()
       }}
       className={cn(
-        'bg-surface p-0 text-text shadow-pop backdrop:bg-black/40',
+        'bg-surface p-0 text-text',
         drawer
-          ? 'm-0 ms-auto h-full max-h-none w-[480px] max-w-[92vw] border-s border-border'
-          : cn('rounded-lg border border-border', size === 'lg' ? 'w-[760px] max-w-[94vw]' : 'w-[560px] max-w-[94vw]')
+          ? 'm-0 ms-auto h-full max-h-none w-[480px] max-w-[92vw] border-s-4 border-border'
+          : cn('border border-border shadow-pop', size === 'lg' ? 'w-[760px] max-w-[94vw]' : 'w-[560px] max-w-[94vw]')
       )}
     >
       {open && (
         <div className={cn('flex flex-col', drawer ? 'h-full' : 'max-h-[86vh]')}>
-          <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
-            <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
+          <div className="flex items-center justify-between gap-4 border-b border-border bg-surface-2 px-5 py-3">
+            <h2 id={titleId} className="text-lg">{title}</h2>
             <IconButton label={closeLabel} icon={<X className="h-5 w-5" />} onClick={onClose} size="sm" />
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
@@ -102,11 +102,11 @@ export function ToastProvider({ children, closeLabel }: { children: ReactNode; c
               role={t.tone === 'error' ? 'alert' : 'status'}
               onMouseEnter={() => clearTimeout(timers.current.get(t.id))}
               onMouseLeave={() => schedule(t.id)}
-              className="pointer-events-auto flex items-start gap-3 rounded-md border border-border bg-surface px-4 py-3 text-base shadow-pop"
+              className="pointer-events-auto flex items-start gap-3 border border-border bg-surface px-4 py-3 text-base shadow-pop"
             >
               <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', t.tone === 'success' ? 'text-success' : t.tone === 'error' ? 'text-danger' : 'text-accent')} aria-hidden />
               <p className="flex-1 text-text">{t.text}</p>
-              <button type="button" onClick={() => remove(t.id)} aria-label={closeLabel} className="rounded p-0.5 text-muted hover:text-text">
+              <button type="button" onClick={() => remove(t.id)} aria-label={closeLabel} className="p-0.5 text-muted hover:text-text">
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </div>

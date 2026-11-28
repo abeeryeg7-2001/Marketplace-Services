@@ -17,9 +17,9 @@ export function DataTable<T>({ columns, rows, rowKey, caption, onRowClick, loadi
       <table className="w-full border-collapse text-base">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="bg-surface-2">
+          <tr className="border-b border-border bg-surface-2">
             {columns.map((c) => (
-              <th key={c.key} scope="col" className={cn('whitespace-nowrap px-4 py-2.5 text-start text-xs font-semibold text-muted first:rounded-s-md last:rounded-e-md', c.numeric && 'text-end', c.className)}>
+              <th key={c.key} scope="col" className={cn('whitespace-nowrap px-4 py-3 text-start text-xs font-bold text-text', c.numeric && 'text-end', c.className)}>
                 {c.header}
               </th>
             ))}
@@ -33,7 +33,8 @@ export function DataTable<T>({ columns, rows, rowKey, caption, onRowClick, loadi
               onKeyDown={onRowClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(r) } } : undefined}
               tabIndex={onRowClick ? 0 : undefined}
               aria-label={onRowClick && rowLabel ? rowLabel(r) : undefined}
-              className={cn('border-b border-border last:border-b-0', onRowClick && 'cursor-pointer hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none')}
+              // rows are ruled with the soft grout line, not ink, so dense tables stay calm
+              className={cn('border-b border-b-hair border-line last:border-b-0', onRowClick && 'cursor-pointer hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none focus-visible:shadow-[inset_4px_0_0_rgb(var(--c-accent))] rtl:focus-visible:shadow-[inset_-4px_0_0_rgb(var(--c-accent))]')}
             >
               {columns.map((c) => (
                 <td key={c.key} className={cn('px-4 py-3 align-middle', c.numeric && 'text-end tabular-nums', c.className)}>
